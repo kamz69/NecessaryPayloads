@@ -1,0 +1,3132 @@
+rules:
+- group: Fingerprint
+  rule:
+  - name: Server Header
+    loaded: true
+    f_regex: (?m)^Server:[ \t]*([^\r\n]{1,200})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Technology Headers
+    loaded: true
+    f_regex: (?mi)^((?:X-Powered-By|X-AspNet-Version|X-AspNetMvc-Version|X-Generator|X-Drupal-Cache|X-Drupal-Dynamic-Cache|X-Varnish|X-Runtime|X-Rack-Cache|X-Pingback|X-Shopify-Stage|X-ShopId|X-Wix-Request-Id|X-Magento-[\w-]+|X-Litespeed-Cache|X-LiteSpeed-Tag|X-Turbo-Charged-By|X-Jenkins|X-Jenkins-Session|X-Hudson|X-Confluence-[\w-]+|X-Seraph-LoginReason|X-AUSERNAME|X-Gitlab-[\w-]+|X-Grafana-[\w-]+|X-Kong-[\w-]+|X-Envoy-[\w-]+|X-Amz-Cf-Id|X-Amz-Cf-Pop|X-Amz-Request-Id|X-Amzn-RequestId|X-Amzn-Trace-Id|X-Amz-Apigw-Id|X-Azure-Ref|X-MS-[\w-]+|X-Goog-[\w-]+|X-GUploader-UploadID|X-Cloud-Trace-Context|CF-RAY|CF-Cache-Status|X-Sucuri-[\w-]+|X-Akamai-[\w-]+|Akamai-[\w-]+|X-Fastly-[\w-]+|Fastly-[\w-]+|X-Served-By|X-Iinfo|X-CDN|X-Edge-[\w-]+|X-Vercel-[\w-]+|X-Nf-Request-Id|X-Github-Request-Id|X-Nextjs-[\w-]+|X-Firebase-[\w-]+|X-Cache|X-Cache-Hits|Via|MicrosoftSharePointTeamServices|SPRequestGuid|X-SharePointHealthScore|X-OWA-Version|X-Application-Context|X-Elastic-Product|X-Influxdb-Version|X-Influxdb-Build|X-Jfrog-Version|X-Artifactory-Id|X-Nexus-[\w-]+|X-Mod-Pagespeed|X-Page-Speed|X-Redirect-By|X-Content-Powered-By|X-Framework|X-Version|X-App-Version|X-Api-Version|X-Bundle-Version|X-Odoo-[\w-]+|X-Mailman-Version|X-Atmosphere-[\w-]+|X-Vaadin-[\w-]+|X-Oracle-Dms-[\w-]+|X-ORACLE-DMS-ECID|X-Kubernetes-PF-[\w-]+|Liferay-Portal|X-Clacks-Overhead|X-Cocoon-Version|X-Django-[\w-]+|X-Litespeed-[\w-]+|X-Squid-Error|X-Proxy-Cache|X-Rate-Limit-[\w-]+|X-B3-TraceId|Traceparent):[
+      \t]*[^\r\n]{1,200})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Software Version Disclosure
+    loaded: true
+    f_regex: '(?<![\w.-])((?:Apache(?:-Coyote)?|Apache Tomcat|nginx|openresty|Tengine|Microsoft-IIS|Microsoft-HTTPAPI|LiteSpeed|lighttpd|Caddy|Jetty|Kestrel|gunicorn|uvicorn|Werkzeug|Phusion[
+      _]Passenger|PHP|OpenSSL|OpenSSH|mod_ssl|mod_jk|Python|CPython|Ruby|Perl|JBoss(?:[
+      -]?EAP)?|WildFly|Undertow|WebLogic(?: Server)?|GlassFish(?: Server Open Source
+      Edition)?|Payara(?: Server)?|WebSphere|Node\.js|Varnish|Squid|HAProxy|Envoy|Traefik|Zope|Plone|Resin|Boa|thttpd|mini_httpd|GoAhead-Webs|RomPager|Allegro-Software-RomPager|Oracle-Application-Server-\w{1,64}|Oracle
+      HTTP Server|Oracle-HTTP-Server|IBM_HTTP_Server|ATS|Sun-ONE-Web-Server|Zeus|Cherokee|Hiawatha|Mongoose|Cowboy|Puma|Thin|WEBrick|Mono|ASP\.NET|Express|Next\.js|Nuxt|Spring
+      Boot|Grails|Django|Laravel|Symfony|Drupal|WordPress|Joomla!?|TYPO3|Magento|PrestaShop|vBulletin|phpBB|MediaWiki|Confluence|Jira|Jenkins|GitLab|Gitea|Grafana|Kibana|Elasticsearch|Solr|Nexus|Artifactory|SonarQube|Keycloak|Moodle|Roundcube|Zimbra|Nagios|Zabbix|Cacti|Webmin|Synology|cPanel|Plesk|DirectAdmin)[/
+      ]v?\d{1,4}(?:\.\d{1,5}){1,3}(?:[a-z]\d?)?(?:-\w{1,15})?)(?![\w.])'
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Generator Meta Tag
+    loaded: true
+    f_regex: (<meta[^>]{0,100}name=[\"']?generator[\"']?[^>]{0,200}>)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: JS Library Version Banner
+    loaded: true
+    f_regex: (?m)^\s*/?\*!?\s*((?:@license\s+)?[A-Za-z][\w.\- ]{1,40}?\s+v?\d{1,2}\.\d{1,3}\.\d{1,3}(?:[-.][\w.]{1,15})?)\b
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Java (JSESSIONID)
+    loaded: true
+    f_regex: (JSESSIONID=|;jsessionid=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: PHP (PHPSESSID)
+    loaded: true
+    f_regex: (PHPSESSID=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: ASP.NET
+    loaded: true
+    f_regex: (ASP\.NET_SessionId=|\.ASPXAUTH=|\.ASPXANONYMOUS=|__RequestVerificationToken=|\.AspNetCore\.|ARRAffinity=|ARRAffinitySameSite=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: ASP.NET (Body)
+    loaded: true
+    f_regex: (__VIEWSTATE|__EVENTVALIDATION|__VIEWSTATEGENERATOR|WebResource\.axd|ScriptResource\.axd|__doPostBack\()
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Apache Shiro
+    loaded: true
+    f_regex: (=deleteMe|rememberMe=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: Laravel
+    loaded: true
+    f_regex: (laravel_session=|laravel_token=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: CodeIgniter
+    loaded: true
+    f_regex: (ci_session=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: CakePHP
+    loaded: true
+    f_regex: (CAKEPHP=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Symfony
+    loaded: true
+    f_regex: (sf_redirect=|MOCKSESSID=|symfony=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Yii
+    loaded: true
+    f_regex: (YII_CSRF_TOKEN=|_csrf-frontend=|_csrf-backend=|_identity-frontend=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Zend / Laminas
+    loaded: true
+    f_regex: (ZDEDebuggerPresent|ZENDSERVERSESSID=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Django
+    loaded: true
+    f_regex: (csrftoken=|django_language=|sessionid=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Flask / Werkzeug
+    loaded: true
+    f_regex: (Werkzeug|session=eyJ)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: Ruby on Rails
+    loaded: true
+    f_regex: (_rails_session=|_session_id=|rack\.session=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Express / Node.js
+    loaded: true
+    f_regex: (connect\.sid=|express\.sid=|koa\.sess=|koa:sess=|sails\.sid=|hapi=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Next.js / Nuxt (Cookies)
+    loaded: true
+    f_regex: (__Secure-next-auth\.|next-auth\.session-token|next-auth\.csrf-token|__Host-next-auth|nuxt-i18n)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: WordPress (Cookies)
+    loaded: true
+    f_regex: (wordpress_logged_in_|wordpress_sec_|wordpress_test_cookie|wp-settings-|wp_woocommerce_session_|woocommerce_)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Drupal (Cookies)
+    loaded: false
+    f_regex: (SESS|SSESS|Drupal\.visitor)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: Magento (Cookies)
+    loaded: false
+    f_regex: (frontend=|frontend_cid=|mage-cache-|mage-translation-|X-Magento-Vary|PHPSESSID=|form_key=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: PrestaShop (Cookies)
+    loaded: true
+    f_regex: (PrestaShop-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: ColdFusion
+    loaded: true
+    f_regex: (CFID=|CFTOKEN=|CFGLOBALS=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: Oracle (Cookies)
+    loaded: true
+    f_regex: (OAMAuthnCookie|OAMRequestContext|ORA_WWV_APP_|ORASSO_AUTH_HINT|JDEDWARDS)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: IBM / Lotus (Cookies)
+    loaded: true
+    f_regex: (LtpaToken|LtpaToken2|DomAuthSessId|WASReqURL|PD-S-SESSION-ID|PD-H-SESSION-ID|IBM-SM-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: SAP
+    loaded: true
+    f_regex: (sap-usercontext=|MYSAPSSO2=|SAP_SESSIONID_|saplb_|sap-contextid)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Keycloak
+    loaded: true
+    f_regex: (KEYCLOAK_SESSION|KEYCLOAK_IDENTITY|KC_RESTART|AUTH_SESSION_ID|KEYCLOAK_LOCALE)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: CA SiteMinder
+    loaded: true
+    f_regex: (SMSESSION=|SMCHALLENGE=|SMIDENTITY=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Citrix NetScaler / ADC
+    loaded: true
+    f_regex: (NSC_|citrix_ns_id|NSC_TMAS|NSC_AAAC)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: F5 BIG-IP
+    loaded: true
+    f_regex: (BIGipServer|MRHSession=|LastMRH_Session=|F5_ST=|TS01|F5_fullWT|MRHSHint=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: true
+  - name: AWS Load Balancer
+    loaded: true
+    f_regex: (AWSALB=|AWSALBCORS=|AWSELB=|AWSALBTG=|AWSALBAPP-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: HAProxy / Load Balancer
+    loaded: false
+    f_regex: (SERVERID=|SRVNAME=|X-Haproxy-Server-State|BALANCEID=|route=|ROUTEID=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Liferay (Cookies)
+    loaded: true
+    f_regex: (GUEST_LANGUAGE_ID=|COOKIE_SUPPORT=|LFR_SESSION_STATE_)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Atlassian (Cookies)
+    loaded: true
+    f_regex: (atlassian\.xsrf\.token|seraph\.confluence|seraph\.rememberme\.cookie|JSESSIONID\.|crowd\.token_key|studio\.crowd\.tokenkey)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Jenkins (Cookies)
+    loaded: false
+    f_regex: (JSESSIONID\.|jenkins-timestamper|screenResolution=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: GitLab (Cookies)
+    loaded: true
+    f_regex: (_gitlab_session=|known_sign_in=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Grafana (Cookies)
+    loaded: true
+    f_regex: (grafana_session=|grafana_session_expiry=|grafana_sess=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Kibana / Elastic (Cookies)
+    loaded: true
+    f_regex: (sid=Fe26\.2|kbn-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: phpMyAdmin (Cookies)
+    loaded: true
+    f_regex: (phpMyAdmin=|pma_lang=|pmaUser-|pmaAuth-|pma_collation_connection)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Roundcube (Cookies)
+    loaded: true
+    f_regex: (roundcube_sessid|roundcube_sessauth|roundcube_cookies)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Zimbra (Cookies)
+    loaded: true
+    f_regex: (ZM_AUTH_TOKEN|ZM_TEST|ZA_SKIN)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: Odoo / OpenERP
+    loaded: false
+    f_regex: (frontend_lang=|session_id=|X-Odoo)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any header
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Cloudflare'
+    loaded: true
+    f_regex: (cf-ray:|__cf_bm=|cf_clearance=|__cfduid=|cf-mitigated|Attention Required!
+      \| Cloudflare|cf-error-details|/cdn-cgi/challenge-platform|cf-chl-bypass)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Akamai'
+    loaded: true
+    f_regex: (AkamaiGHost|akamai-grn|ak_bmsc=|bm_sz=|_abck=|Access Denied\</H1\>|Reference\&\#32;\&\#35;|edgesuite\.net)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Imperva Incapsula'
+    loaded: true
+    f_regex: (incap_ses_|visid_incap_|X-Iinfo|Incapsula incident ID|_Incapsula_Resource|nlbi_)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: F5 ASM / Advanced WAF'
+    loaded: true
+    f_regex: (The requested URL was rejected\. Please consult with your administrator\.|Your
+      support ID is|TS01)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: true
+  - name: 'WAF: ModSecurity / OWASP CRS'
+    loaded: true
+    f_regex: (Mod_Security|mod_security|NOYB|This error was generated by Mod_Security|ModSecurity
+      Action|Not Acceptable!)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Sucuri'
+    loaded: true
+    f_regex: (X-Sucuri-ID|X-Sucuri-Cache|Sucuri WebSite Firewall|sucuri\.net/privacy-policy|Access
+      Denied - Sucuri Website Firewall)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: AWS WAF / CloudFront'
+    loaded: true
+    f_regex: (x-amzn-waf-|aws-waf-token|Request blocked\.|Generated by cloudfront
+      \(CloudFront\)|x-amz-cf-id|awselb/2\.0)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Azure Front Door / App Gateway'
+    loaded: true
+    f_regex: (X-Azure-Ref|x-azure-fdid|Microsoft-Azure-Application-Gateway|The request
+      is blocked\.)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Barracuda'
+    loaded: true
+    f_regex: (barra_counter_session=|BNI__BARRACUDA_LB_COOKIE|BNI_persistence|Barracuda)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Fortinet FortiWeb'
+    loaded: true
+    f_regex: (FORTIWAFSID=|cookiesession1=|\.fgd_icon|FortiWeb|fortigate)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Wordfence'
+    loaded: true
+    f_regex: (Generated by Wordfence|wfvt_|Your access to this site has been limited
+      by the site owner|wordfence)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: 'WAF: Radware / Citrix / DenyAll / Others'
+    loaded: true
+    f_regex: (CloudWebSec\@radware\.com|rdwr|X-SL-CompState|ns_af=|citrix_ns_id|sessioncookie=|X-Powered-By-360WZB|WZWS-RAY|safedog|yunsuo_session|X-Safe-Firewall|__jsluid|Powered-By-ChinaCache|X-Wallarm-|X-Denied-Reason|X-Distil-CS|distil_r_captcha|X-DataDome|datadome=)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: WordPress
+    loaded: true
+    f_regex: (/wp-content/|/wp-includes/|/wp-json/|wp-emoji-release\.min\.js|/xmlrpc\.php|wp-admin/admin-ajax\.php)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Drupal
+    loaded: true
+    f_regex: (Drupal\.settings|drupal-settings-json|/sites/default/files/|/core/misc/drupal\.js|data-drupal-|X-Drupal-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Joomla
+    loaded: true
+    f_regex: (/media/jui/|/media/system/js/|Joomla!|com_content|option=com_|/administrator/index\.php|joomla-script-options)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Magento
+    loaded: true
+    f_regex: (Mage\.Cookies|/static/frontend/|mage/cookies|Magento_Ui|text/x-magento-init|/skin/frontend/|var
+      BLANK_URL)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: PrestaShop
+    loaded: true
+    f_regex: (var prestashop|prestashop = \{|/modules/ps_|content=\"PrestaShop\"|/themes/classic/assets/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Shopify
+    loaded: true
+    f_regex: (cdn\.shopify\.com|Shopify\.theme|myshopify\.com|Shopify\.shop|shopify-section)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: WooCommerce
+    loaded: true
+    f_regex: (woocommerce-|/wc-ajax/|wc_add_to_cart_params|/plugins/woocommerce/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: TYPO3
+    loaded: true
+    f_regex: (typo3conf/|typo3temp/|TYPO3 CMS|/typo3/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Liferay
+    loaded: true
+    f_regex: (Liferay\.ThemeDisplay|Liferay\.AUI|/o/frontend-js-|themeDisplay\.getPortalURL|Liferay\.authToken)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Microsoft SharePoint
+    loaded: true
+    f_regex: (_layouts/15/|_layouts/16/|_spPageContextInfo|SharePoint|_vti_bin/|MicrosoftSharePointTeamServices)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Sitecore
+    loaded: true
+    f_regex: (/sitecore/|/-/media/|sc_itemid|Sitecore|/layouts/system/VisitorIdentification)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Adobe Experience Manager
+    loaded: true
+    f_regex: (/etc\.clientlibs/|/content/dam/|/libs/granite/|/etc/designs/|cq:template|/libs/cq/|data-cq-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: DotNetNuke (DNN)
+    loaded: true
+    f_regex: (DotNetNuke|dnn\.js|/DesktopModules/|dnnVariable|/Portals/0/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Umbraco / Kentico / Episerver
+    loaded: true
+    f_regex: (/umbraco/|UMB_UCONTEXT|/CMSPages/|CMSPreferredCulture|Kentico|EPiServer|/episerver/|/util/login\.aspx)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Ghost / Strapi / Directus / Craft
+    loaded: true
+    f_regex: (ghost-sdk|content=\"Ghost|/ghost/api/|strapi|/uploads/large_|directus|/admin/content/|CraftSessionId|content=\"Craft
+      CMS)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Atlassian Confluence
+    loaded: true
+    f_regex: (ajs-version-number|confluence-base-url|com\.atlassian\.confluence|/s/en_GB/|ajs-confluence|Powered
+      by Atlassian Confluence)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Atlassian Jira
+    loaded: true
+    f_regex: (ajs-jira|jira\.webresources|Powered by Atlassian Jira|JIRA\.Version|/secure/Dashboard\.jspa|/rest/api/2/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Atlassian Bitbucket / Bamboo / Crowd
+    loaded: true
+    f_regex: (bitbucket\.page|Atlassian Bitbucket|Atlassian Bamboo|Atlassian Crowd|/rest/usermanagement/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Jenkins
+    loaded: true
+    f_regex: (X-Jenkins|Jenkins ver\.|jenkins-head-icon|/static/jenkins|hudson\.model|Dashboard
+      \[Jenkins\])
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: GitLab
+    loaded: true
+    f_regex: (gon\.gitlab_url|gitlab-|content=\"GitLab|/assets/webpack/|gon\.api_version|/users/sign_in)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Gitea / Gogs
+    loaded: true
+    f_regex: (Powered by Gitea|i_like_gitea|i_like_gogs|Gogs)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: SonarQube
+    loaded: true
+    f_regex: (SonarQube|sonarqube|/api/server/version)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Nexus / Artifactory / Harbor
+    loaded: true
+    f_regex: (Nexus Repository Manager|Sonatype Nexus|JFrog Artifactory|artifactory|Harbor)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Grafana
+    loaded: true
+    f_regex: (grafana_|window\.grafanaBootData|Grafana|public/build/grafana)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Kibana / Elastic
+    loaded: true
+    f_regex: (kbn-name|kbn-version|kibanaWelcome|osd-name|OpenSearch Dashboards|__kbnBootstrap__)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Prometheus / Alertmanager
+    loaded: true
+    f_regex: (Prometheus Time Series Collection|/api/v1/query|Alertmanager|\# HELP
+      go_gc_duration_seconds)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Kubernetes Dashboard / Rancher / Portainer / ArgoCD
+    loaded: true
+    f_regex: (Kubernetes Dashboard|kubernetes-dashboard|Rancher|Portainer|Argo CD|argocd)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: HashiCorp Vault / Consul / Nomad
+    loaded: true
+    f_regex: (Vault UI|vault/ui/|Consul by HashiCorp|/v1/agent/self|Nomad)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Apache Tomcat
+    loaded: true
+    f_regex: (Apache Tomcat|/manager/html|tomcat\.gif|/docs/RELEASE-NOTES\.txt|Apache-Coyote)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: JBoss / WildFly
+    loaded: true
+    f_regex: (JBoss|WildFly|jboss-|/jmx-console|/web-console|/invoker/JMXInvokerServlet|Undertow)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Oracle WebLogic
+    loaded: true
+    f_regex: (WebLogic Server|/console/login/LoginForm\.jsp|Error 404--Not Found|weblogic|bea_wls_|/wls-wsat/|/_async/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: IBM WebSphere
+    loaded: true
+    f_regex: (WebSphere|/ibm_security_logout|IBM_HTTP_Server|/ibm/console)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: GlassFish / Payara
+    loaded: true
+    f_regex: (GlassFish Server|Payara Server|Sun GlassFish)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Jetty
+    loaded: true
+    f_regex: (Powered by Jetty|Jetty\()
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Microsoft IIS / Exchange / OWA
+    loaded: true
+    f_regex: (iisstart|IIS Windows Server|/owa/auth/|/ecp/|X-OWA-Version|Outlook Web
+      App|/EWS/Exchange\.asmx|/autodiscover/autodiscover\.xml|X-FEServer)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Default Web Server Page
+    loaded: true
+    f_regex: (Welcome to nginx!|Apache2 Ubuntu Default Page|Apache2 Debian Default
+      Page|Test Page for the Apache HTTP Server|\<h1\>It works!\</h1\>|IIS Windows
+      Server|Welcome to CentOS|Welcome to OpenResty!|Congratulations! Your Caddy web
+      server)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Spring / Spring Boot
+    loaded: true
+    f_regex: (Whitelabel Error Page|X-Application-Context|spring-boot|org\.springframework|/actuator)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Apache Struts
+    loaded: true
+    f_regex: (struts\.token\.name|struts-tags|Struts Problem Report|\.action|org\.apache\.struts2|/struts/)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: JSF / Java Server Faces
+    loaded: true
+    f_regex: (javax\.faces\.ViewState|jakarta\.faces\.ViewState|javax\.faces\.resource|jsf\.js|/javax\.faces\.resource/|primefaces|richfaces|ice:)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Laravel (Body)
+    loaded: true
+    f_regex: (laravel_session|Laravel|/vendor/laravel/|csrf-token|livewire|Illuminate\\)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Django (Body)
+    loaded: true
+    f_regex: (csrfmiddlewaretoken|__admin_media_prefix__|django|/static/admin/css/base\.css)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Ruby on Rails (Body)
+    loaded: true
+    f_regex: (authenticity_token|csrf-param|data-turbolinks-track|data-turbo-track|rails-ujs|action_cable)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Flask / FastAPI / Python
+    loaded: true
+    f_regex: (Werkzeug|/docs/oauth2-redirect|FastAPI|/openapi\.json|fastapi|gunicorn|uvicorn)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: ColdFusion (Body)
+    loaded: true
+    f_regex: (/CFIDE/|cfajax|ColdFusion|\.cfm|coldfusion)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Next.js
+    loaded: true
+    f_regex: (__NEXT_DATA__|/_next/static/|next-route-announcer|x-nextjs-|next/dist|self\.__next_f)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Nuxt.js
+    loaded: true
+    f_regex: (__NUXT__|/_nuxt/|window\.__NUXT|nuxt-link|data-n-head)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: React
+    loaded: true
+    f_regex: (data-reactroot|data-reactid|__REACT_DEVTOOLS_GLOBAL_HOOK__|react-dom\.production\.min\.js|_reactRootContainer|react\.production\.min\.js|React\.createElement)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Angular
+    loaded: true
+    f_regex: (ng-version=|ng-app|ng-controller|angular\.min\.js|angular\.js|ng-binding|_nghost-|_ngcontent-|platformBrowserDynamic)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Vue.js
+    loaded: true
+    f_regex: (data-v-app|__vue__|Vue\.js v|vue\.runtime|vue\.min\.js|__VUE_DEVTOOLS_GLOBAL_HOOK__|createApp\(|data-server-rendered)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Svelte / Ember / Backbone / Gatsby / Remix / Astro
+    loaded: true
+    f_regex: (svelte-|__sveltekit|ember-application|data-ember-|Backbone\.Model|___gatsby|__remixContext|astro-island|data-astro-)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Webpack / Vite / Parcel
+    loaded: true
+    f_regex: (webpackJsonp|__webpack_require__|webpackChunk|/\@vite/client|/\@react-refresh|import\.meta\.hot|parcelRequire)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Vite Dev Server
+    loaded: true
+    f_regex: (/\@vite/client|/\@fs/|/\@id/|vite/dist/client)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Firebase / Supabase / Appwrite
+    loaded: true
+    f_regex: (firebaseio\.com|firebaseapp\.com|firebase\.initializeApp|firebaseConfig|supabase\.co|createClient\(|appwrite)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: GraphQL
+    loaded: true
+    f_regex: (/graphql|/graphiql|graphql-playground|GraphiQL|__schema|apollo-server|ApolloClient|altair-graphql|/v1/graphql)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Swagger / OpenAPI
+    loaded: true
+    f_regex: (swagger-ui|Swagger UI|swaggerUi|swaggerVersion|\"swagger\":|\"openapi\":|/v2/api-docs|/v3/api-docs|swagger-resources|openapi\.json|swagger\.json|redoc\.standalone\.js|ReDoc)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: SOAP / WSDL
+    loaded: true
+    f_regex: (\<wsdl:definitions|\<definitions|\?wsdl|\?WSDL|soap:Envelope|soapenv:Envelope|xmlns:soap|/services/|\.asmx)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: ueditor / KindEditor / CKEditor / TinyMCE / FCKeditor
+    loaded: true
+    f_regex: (ueditor\.config\.js|ueditor\.all\.js|kindeditor|ckeditor\.js|tinymce\.min\.js|fckeditor|/ckfinder/|elfinder)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Alibaba Druid
+    loaded: true
+    f_regex: (Druid Stat Index|druid/index\.html|DruidStatView|druid/login\.html)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Nacos / Apollo / Spring Cloud Config
+    loaded: true
+    f_regex: (Nacos|/nacos/|apollo-portal|Apollo Config|/env/default|\"propertySources\")
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: PDF.js / pdf viewer
+    loaded: true
+    f_regex: (pdf\.worker|pdfjs-dist|viewer\.html\?file=)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: phpMyAdmin / Adminer / pgAdmin
+    loaded: true
+    f_regex: (phpMyAdmin|pma_|Adminer|adminer\.css|pgAdmin|phppgadmin)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Webmail (Roundcube/Zimbra/Horde/SquirrelMail)
+    loaded: true
+    f_regex: (Roundcube Webmail|rcmail|Zimbra|zimbraMail|Horde|SquirrelMail|RainLoop|SnappyMail)
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: VPN / Remote Access Portals
+    loaded: true
+    f_regex: (/dana-na/|Pulse Secure|Ivanti Connect Secure|/remote/login|fgt_lang|FortiGate|global-protect|GlobalProtect
+      Portal|/\+CSCOE\+/|webvpn|Citrix Gateway|/vpn/index\.html|/logon/LogonPoint/|NetScaler|SonicWall|/sslvpnLogin\.html|Check
+      Point SSL Network Extender|/my\.policy|/tmui/|F5 Networks|Sophos|BIG-IP)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: dfa
+    sensitive: false
+  - name: Identity Provider / SSO
+    loaded: true
+    f_regex: (/auth/realms/|/realms/|/protocol/openid-connect/|/adfs/ls|/adfs/oauth2|okta\.com|oktacdn\.com|auth0\.com|login\.microsoftonline\.com|/oauth2/authorize|/\.well-known/openid-configuration|SAMLRequest|SAMLResponse|/saml2/|/cas/login|shibboleth|pingidentity|onelogin\.com|duosecurity\.com)
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: any
+    engine: dfa
+    sensitive: false
+  - name: Monitoring / Admin Tools
+    loaded: true
+    f_regex: (Zabbix|Nagios|Icinga|Cacti|PRTG|Netdata|Webmin|cPanel|Plesk|DirectAdmin|Cockpit|ISPConfig|Solr
+      Admin|RabbitMQ Management|Apache Airflow|Jupyter|JupyterHub|MLflow|Superset|Metabase|Redash|Kafka
+      UI|Flower|Hangfire Dashboard|Sidekiq|Traefik|Spring Boot Admin|Eureka|Hystrix|SkyWalking|Zipkin|Jaeger
+      UI|Apache Flink|Spark Master|Hadoop|Ambari|Hue|MinIO Console|Kong Manager|Konga|pfSense|OPNsense|UniFi|MikroTik|RouterOS|Synology|QNAP|TrueNAS)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Analytics / Tag IDs (OSINT pivot)
+    loaded: true
+    f_regex: (googletagmanager\.com|google-analytics\.com|gtag\(|matomo\.js|piwik\.js|hotjar|static\.hotjar\.com|segment\.com/analytics\.js|cdn\.segment\.com|mixpanel|plausible\.io|clarity\.ms|connect\.facebook\.net|snap\.licdn\.com|newrelic|nr-data\.net|datadoghq|browser-intake-datadoghq|sentry-cdn\.com|browser\.sentry-cdn\.com|bugsnag|rollbar|logrocket|fullstory|intercom|zendesk|crisp\.chat|tawk\.to)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: dfa
+    sensitive: false
+  - name: Angular Version
+    loaded: true
+    f_regex: (ng-version=\"[\d.]{1,20}\"|AngularJS v\d{1,12}\.\d{1,12}\.\d{1,12})
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Vue / React / Next Version
+    loaded: true
+    f_regex: ((?:Vue\.js|React|react-dom|Next\.js|Nuxt|Svelte|Ember)\s+v?\d{1,12}\.\d{1,12}\.\d{1,12})
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: jQuery Version
+    loaded: true
+    f_regex: '(jQuery(?: JavaScript Library)? v\d\.\d{1,2}\.\d{1,2}|jquery[-.]\d\.\d{1,2}\.\d{1,2}(?:\.min|\.slim|\.slim\.min)?\.js)'
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Bootstrap Version
+    loaded: true
+    f_regex: (Bootstrap v\d\.\d{1,2}\.\d{1,2}|bootstrap[-.]\d\.\d{1,2}\.\d{1,2}(?:\.min)?\.(?:js|css))
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: WordPress Version / Plugins
+    loaded: true
+    f_regex: ((?:/wp-content/(?:plugins|themes)/[\w.-]{1,80}/|ver=\d{1,12}\.\d{1,12}(?:\.\d{1,12})?\b))
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: OpenAPI / Swagger Version
+    loaded: true
+    f_regex: (\"(?:swagger|openapi)\"\s*:\s*\"\d\.\d{1,12}(?:\.\d{1,12})?\")
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Source Map Reference
+    loaded: true
+    f_regex: (?<![\w./-])((?:sourceMappingURL=[^\s'\"*]{1,300}|[\w./-]{1,200}\.js\.map))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: nfa
+    sensitive: true
+- group: Maybe Vulnerability
+  rule:
+  - name: 'SQL Error: MySQL / MariaDB'
+    loaded: true
+    f_regex: '(You have an error in your SQL syntax[^<\r\n]{0,200}|check the manual
+      that (?:corresponds|fits) to your (?:MySQL|MariaDB) server version|Warning:
+      mysqli?_[a-z_]{2,30}\(|mysql_fetch_(?:array|assoc|row|object)\(|MySqlClient\.|MySqlException|com\.mysql\.(?:cj\.)?jdbc|MySQLSyntaxErrorException|Unknown
+      column ''[^'']{1,80}'' in ''[^'']{1,40}''|Duplicate entry ''[^'']{0,80}'' for
+      key|SQLSTATE\[(?:42000|42S02|42S22|23000|HY000)\][^<\r\n]{0,200}|valid MySQL
+      result|MySqlConnector\.|Incorrect integer value: ''[^'']{0,40}'')'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: PostgreSQL'
+    loaded: true
+    f_regex: (PostgreSQL[^<\r\n]{0,20}ERROR|pg_(?:query|exec|prepare|execute|fetch_\w{1,64})\(\)|PSQLException|org\.postgresql\.util|unterminated
+      quoted string at or near|syntax error at or near \"[^\"]{0,60}\"|invalid input
+      syntax for (?:type )?\w{1,64}|Npgsql\.|PG::SyntaxError|psycopg2\.(?:errors\.)?\w{1,64}Error|ERROR:\s{1,3}(?:syntax
+      error|column \"[^\"]{1,60}\" does not exist|relation \"[^\"]{1,60}\" does not
+      exist|operator does not exist))
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: Microsoft SQL Server'
+    loaded: true
+    f_regex: '(Unclosed quotation mark after the character string[^<\r\n]{0,100}|Incorrect
+      syntax near[^<\r\n]{0,100}|Microsoft OLE DB Provider for (?:SQL Server|ODBC
+      Drivers)|\[Microsoft\]\[ODBC SQL Server Driver\]|\[SQL Server\]|System\.Data\.SqlClient\.SqlException|Microsoft\.Data\.SqlClient\.SqlException|SQLServerException|com\.microsoft\.sqlserver\.jdbc|Conversion
+      failed when converting the (?:n?varchar|nchar) value|mssql_query\(\)|Warning:
+      (?:mssql|sqlsrv)_|ODBC SQL Server Driver|SqlException \(0x80131904\)|Procedure
+      or function ''[^'']{1,80}'' expects parameter|The multi-part identifier \"[^\"]{1,80}\"
+      could not be bound)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: Oracle'
+    loaded: true
+    f_regex: '(\bORA-\d{5}\b[^<\r\n]{0,150}|Oracle error|Oracle.{0,20}Driver|quoted
+      string not properly terminated|SQL command not properly ended|OracleException|oracle\.jdbc\.|Warning:
+      oci_\w{1,64}\(|ORA_|PLS-\d{5}\b|TNS:[\w ]{5,60})'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: SQLite'
+    loaded: true
+    f_regex: '(SQLite/JDBCDriver|SQLite\.Exception|System\.Data\.SQLite\.SQLiteException|sqlite3\.(?:OperationalError|ProgrammingError|IntegrityError)|SQLITE_ERROR|SQLiteException|\[SQLITE_[A-Z_]{2,30}\]|Warning:
+      (?:sqlite_|SQLite3::)\w{1,64}|unrecognized token: \"[^\"]{0,60}\"|near \"[^\"]{0,40}\":
+      syntax error|no such (?:table|column): [\w.]{1,60})'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: DB2 / Sybase / Informix / Ingres / HSQLDB / H2 / Firebird'
+    loaded: true
+    f_regex: '(DB2 SQL error|\bSQLCODE=-?\d{1,4}|\bSQLSTATE=\d{5}|com\.ibm\.db2|db2_\w{1,64}\(|Sybase
+      message|com\.sybase\.jdbc|Warning: sybase_|SybSQLException|Informix ODBC|com\.informix\.jdbc|IfxException|Ingres
+      SQLSTATE|org\.hsqldb\.jdbc|Unexpected end of command in statement \[|org\.h2\.jdbc|JdbcSQL(?:Syntax)?Exception|Dynamic
+      SQL Error|org\.firebirdsql\.jdbc|isc_dsql_\w{1,64}|Exception (?:from|in) java\.sql|java\.sql\.SQL(?:Syntax)?(?:Error)?Exception|SQLGrammarException|BadSqlGrammarException|PreparedStatementCallback;
+      bad SQL grammar)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'SQL Error: ORM / Generic'
+    loaded: true
+    f_regex: '(org\.hibernate\.(?:QueryException|exception\.\w{1,64}|hql\.\w{1,64})|HibernateException|QuerySyntaxException|unexpected
+      token: [^\s<]{1,40} near line|org\.apache\.ibatis\.\w{1,64}|MyBatisSystemException|PDOException|SQLSTATE\[\w{5}\]|Doctrine\\DBAL\\Exception|Illuminate\\Database\\QueryException|ActiveRecord::StatementInvalid|SequelizeDatabaseError|SequelizeUniqueConstraintError|QueryFailedError|PrismaClient(?:Known|Unknown)RequestError|TypeORMError|django\.db\.utils\.\w{1,64}Error|sqlalchemy\.exc\.\w{1,64}|EntityFrameworkCore|DbUpdateException|ER_PARSE_ERROR|ER_BAD_FIELD_ERROR|ER_NO_SUCH_TABLE|syntax
+      error, unexpected [^\s<]{1,40}|Unknown column|SQL syntax.{0,20}error)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: 'NoSQL Error: MongoDB / CouchDB / Others'
+    loaded: true
+    f_regex: '(MongoError|MongoServerError|MongoDB\.Driver\.|com\.mongodb\.\w{1,64}Exception|MongoException|\$where[^\n]{0,30}(?:SyntaxError|ReferenceError)|BSONObj
+      size|Unrecognized expression ''\$\w{1,30}''|unknown operator: \$\w{1,30}|Cast
+      to ObjectId failed|CastError: Cast to|E11000 duplicate key error|bad query:|CouchDB|\"error\"\s*:\s*\"bad_request\"|RedisError|WRONGTYPE
+      Operation|ERR unknown command|CassandraException|com\.datastax\.driver|Neo4jError|org\.neo4j\.\w{1,64}|InvalidSyntax(?:Error)?:
+      Invalid input|ElasticsearchException|search_phase_execution_exception|parsing_exception|query_shard_exception)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: LDAP Error
+    loaded: true
+    f_regex: '(javax\.naming\.(?:NameNotFoundException|directory\.InvalidSearchFilterException|InvalidNameException|\w{1,64}Exception)|LDAPException|com\.sun\.jndi\.ldap|Invalid
+      DN syntax|supplied argument is not a valid ldap|Warning: ldap_\w{1,64}\(|Bad
+      search filter|Protocol error occurred|Size limit has exceeded|An inappropriate
+      matching occurred|A constraint violation occurred|The syntax is invalid|Object
+      does not exist|The alias is invalid|The distinguished name has an invalid syntax|IPWorksASP\.LDAP|Module
+      Products\.LDAPMultiPlugins|System\.DirectoryServices\.\w{1,64}Exception|LdapErr:
+      DSID-[0-9A-F]{8})'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: XPath / XQuery Error
+    loaded: true
+    f_regex: '(XPathException|XPATH syntax error|javax\.xml\.xpath\.\w{1,64}Exception|System\.Xml\.XPath\.XPathException|Invalid
+      predicate|Expression must evaluate to a node-set|SimpleXMLElement::xpath\(\)|DOMXPath::(?:query|evaluate)\(\)|xmlXPathEval:
+      evaluation failed|Unknown error in XPath|org\.apache\.xpath\.XPath|MS\.Internal\.Xml\.|XQueryException|lxml\.etree\.XPath\w*Error)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: XML Parser Error (XXE candidate)
+    loaded: true
+    f_regex: '(XML Parsing Error|org\.xml\.sax\.SAXParseException|SAXParseException|DOCTYPE
+      is disallowed|External Entity: Failed to read|failed to load external entity|Entity
+      ''[^'']{1,60}'' not defined|undefined entity|XMLSyntaxError|lxml\.etree\.\w{1,64}Error|System\.Xml\.XmlException|DOMDocument::loadXML\(\)|simplexml_load_string\(\)|XML
+      document structures must start and end|Premature end of data in tag|Content
+      is not allowed in prolog|com\.ctc\.wstx\.exc|org\.dom4j\.DocumentException|javax\.xml\.(?:bind|stream|parsers)\.\w{1,64}Exception|xmlParseEntityRef|StartTag:
+      invalid element name|libxml2?)'
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Template Engine Error (SSTI candidate)
+    loaded: true
+    f_regex: '(jinja2\.exceptions\.\w{1,64}|TemplateSyntaxError|UndefinedError: ''[^'']{1,60}''|freemarker\.(?:core|template)\.\w{1,64}|FreeMarker
+      template error|org\.apache\.velocity\.\w{1,64}|VelocityException|Twig(?:_Error|\\Error)\w*|Smarty(?:Compiler)?Exception|Smarty
+      error|org\.thymeleaf\.exceptions|TemplateInputException|TemplateProcessingException|SpelEvaluationException|SpelParseException|EL1\d{3}E|javax\.el\.\w{1,64}Exception|ognl\.\w{1,64}Exception|OgnlException|Liquid
+      (?:syntax )?error|Handlebars(?:\.|: )\w*(?:Error|Exception)|pug(?:\.|:)\w*Error|ejs:\d{1,12}|Mako(?:Exception|\.exceptions)|tornado\.template|django\.template\.(?:exceptions\.)?TemplateSyntaxError|Razor(?:Engine)?\.\w*Exception|groovy\.lang\.\w{1,64}Exception|MissingPropertyException|Pebble(?:Exception|\.error))'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Java Stack Trace
+    loaded: true
+    f_regex: '((?:Exception in thread \"[^\"]{1,60}\" )?(?:java|javax|jakarta|org|com|net|io)\.[\w$.]{3,150}(?:Exception|Error)(?::[^\r\n<]{0,200})?(?:\r?\n|<br\s*/?>)\s*at
+      [\w$.<>]{3,200}\([\w$. ]{1,80}(?::\d{1,6})?\)|\bat [\w$]+(?:\.[\w$<>]+){2,}\((?:[\w$]+\.java:\d{1,6}|Native
+      Method|Unknown Source)\)|Caused by: (?:java|javax|jakarta|org|com|net)\.[\w$.]{3,150}(?:Exception|Error))'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: .NET Error / Stack Trace
+    loaded: true
+    f_regex: '(Server Error in ''[^'']{0,80}'' Application|ASP\.NET is configured
+      to show verbose error messages|<b>\s*Stack Trace:\s*</b>|Exception Details:
+      [\w.]{3,120}|\[(?:[A-Z][\w]+\.){1,6}[A-Z]\w*Exception: |System\.(?:[A-Z]\w{1,64}\.){0,4}[A-Z]\w*Exception\b|\bat
+      [\w.`<>\[\]]{3,200}\([^)\r\n]{0,200}\) in [A-Za-z]:\\[^\r\n<]{1,200}:line \d{1,6}|Microsoft\.AspNetCore\.Diagnostics|An
+      unhandled exception occurred while processing the request|DeveloperExceptionPage|YSOD|Version
+      Information:\s*(?:</b>)?\s*Microsoft \.NET Framework Version:[\d.]+)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: PHP Error / Warning
+    loaded: true
+    f_regex: ((?:<b>)?(?:Fatal error|Warning|Notice|Parse error|Deprecated|Strict
+      Standards|Catchable fatal error|Recoverable fatal error)(?:</b>)?:\s{1,3}[^\r\n<]{1,300}?
+      in (?:<b>)?[^\r\n<]{1,300}?(?:</b>)? on line (?:<b>)?\d{1,6}|PHP (?:Fatal error|Warning|Notice|Parse
+      error):\s{1,3}[^\r\n<]{1,300}|Stack trace:\s*(?:<br\s*/?>)?\s*#0 [^\r\n<]{1,300}|Uncaught
+      (?:Exception|Error|TypeError|ArgumentCountError|PDOException)\b[^\r\n<]{0,200}|xdebug-error|xe-warning)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Python Traceback / Debug
+    loaded: true
+    f_regex: '(Traceback \(most recent call last\):|File \"[^\"]{1,300}\", line \d{1,6},
+      in [\w<>]{1,80}|You''re seeing this error because you have <code>DEBUG = True</code>|Django
+      Version:</th>|Request Method:</th>\s*<td>|Werkzeug Debugger|__debugger__|The
+      debugger caught an exception in your WSGI application|werkzeug\.exceptions\.\w{1,64}|Starlette|pydantic\.error_wrappers\.ValidationError|ValidationError:
+      \d{1,12} validation errors? for)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Werkzeug / Flask Debugger (RCE)
+    loaded: true
+    f_regex: (Werkzeug Debugger|__debugger__=yes|The debugger caught an exception
+      in your WSGI application|console\.png|SECRET = \"[\w]{20}\")
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Ruby / Rails Error
+    loaded: true
+    f_regex: '(ActionController::(?:RoutingError|UnknownFormat|ParameterMissing|InvalidAuthenticityToken)|ActiveRecord::\w{1,64}|ActionView::Template::Error|NoMethodError|NameError:
+      undefined local variable|Action Controller: Exception caught|Rails\.root: [^\r\n<]{1,200}|(?<![\w/.-])[\w/.-]{1,200}\.rb:\d{1,6}:in
+      `[^'']{1,100}''|Sinatra doesn(?:''|&#39;)t know this ditty|Rack::\w{1,64}Error|Puma
+      caught this error)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Node.js / JavaScript Error
+    loaded: true
+    f_regex: '(\bat (?:async )?[\w$.<>\[\] ]{1,150} \((?:file://)?/[^)\r\n]{1,300}\.(?:js|mjs|cjs|ts):\d{1,6}:\d{1,6}\)|\bat
+      (?:file://)?/[^\s)]{1,300}/node_modules/[^\s)]{1,200}:\d{1,6}:\d{1,6}|(?:ReferenceError|TypeError|SyntaxError|RangeError):
+      [^\r\n<]{3,200}\s+at |Error: ENOENT: no such file or directory, \w{1,64} ''[^'']{1,300}''|Error:
+      Cannot find module ''[^'']{1,200}''|UnhandledPromiseRejectionWarning|node:internal/[\w/]{1,100}|Cannot
+      (?:GET|POST|PUT|DELETE|PATCH) /[^\s<]{0,200})'
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Go / Rust / Other Runtime Panic
+    loaded: true
+    f_regex: '(panic: [^\r\n<]{1,200}|goroutine \d{1,6} \[running\]:|runtime error:
+      (?:invalid memory address|index out of range|nil map)|net/http: panic serving|thread
+      ''[^'']{1,60}'' panicked at|RUST_BACKTRACE=1|Fatal error: Uncaught|Unhandled
+      exception in|SIGSEGV|segmentation fault)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Framework Debug Page
+    loaded: true
+    f_regex: '(Whoops, looks like something went wrong|Whoops! There was an error|Ignition(?:\\Solutions)?|facade\\ignition|vendor/laravel/framework/src/[\w/]{1,150}\.php|Symfony\\Component\\[\w\\]{1,150}|Symfony
+      Exception|_profiler/[0-9a-f]{6}|sf-toolbar|X-Debug-Token-Link|Struts Problem
+      Report|struts\.devMode|Grails Runtime Exception|Phalcon\\Exception|Yii Framework\s*</a>\s*/\d|yii\\base\\\w{1,64}Exception|CakePHP:
+      the rapid development|cake-error|Zend\\Mvc\\|Laminas\\\w{1,64}|Slim Application
+      Error|CodeIgniter\\\w{1,64}|A PHP Error was encountered|ThinkPHP|think\\exception|Application
+      Trace|Framework Trace|Full Trace|Play Framework|play\.api\.\w{1,64}Exception|Mojolicious|Dancer::Error|Catalyst::|Nette\\|Tracy\\Debugger|Spring
+      Framework|DispatcherServlet|NestedServletException|Undertow - \d{3}|Kestrel|Developer
+      Exception Page|Microsoft\.AspNetCore\.Server)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Error Exposing File Path
+    loaded: true
+    f_regex: '(?:in|at|file|from|open(?:ing)?|stat|load(?:ing)?|include|require|path)\b\s*[:(]?\s*[''\"(]?((?:/(?:var/www|home|usr/(?:local|share)|opt|srv|app|apps|data|root|etc|tmp|mnt|webapps|u01)/[\w.@+-]{1,80}(?:/[\w.@+-]{1,80}){0,15})|(?:[A-Za-z]:\\(?:inetpub|wwwroot|Users|Windows|Program
+      Files(?: \(x86\))?|xampp|wamp\d{0,2}|www|web|sites|src|projects|apps?|websites|Apache\d{0,2}|tomcat\w{0,10})(?:\\[\w
+      .@+-]{1,80}){1,15}))'
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Directory Listing
+    loaded: true
+    f_regex: (<title>Index of /[^<]{0,200}</title>|<h1>Index of /[^<]{0,200}</h1>|<title>Directory
+      listing for /[^<]{0,200}|\[To Parent Directory\]|<a href=\"\?C=[NMSD];O=[AD]\">|Parent
+      Directory</a>|<title>[^<]{0,100} - /[^<]{0,100}</title>\s*</head>\s*<body>\s*<H1>[^<]{0,100}
+      - /|Directory Listing For \[|<title>Listing of /)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Unix Passwd/Shadow File (LFI)
+    loaded: true
+    f_regex: ((?:root|daemon|bin|nobody|www-data):[x*!]?:0?\d{0,5}:\d{1,5}:[^:\r\n]{0,100}:/[^:\r\n]{0,100}:/[\w/]{2,30}|root:\$[1256y]\$[^:\r\n]{1,120}:\d{0,6}:)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Windows System File (LFI)
+    loaded: true
+    f_regex: (; for 16-bit app support|\[(?:fonts|extensions|mci extensions|files|Mail)\]\r?\n|\[boot
+      loader\]|\[operating systems\]|multi\(0\)disk\(0\)rdisk\(0\)|# Copyright \(c\)
+      1993-2009 Microsoft Corp\.|<\?xml version=\"1\.0\"[^>]{0,40}\?>\s*<unattend\b)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Linux Proc / System File (LFI)
+    loaded: true
+    f_regex: ((?:PATH|HOSTNAME|HOME)=[/\w:.-]{1,200}\x00|^\d{1,6}\s+\(\w{1,30}\)\s+[RSDZTW]\s+\d|Linux
+      version \d{1,12}\.\d{1,12}\.\d{1,12}[^\r\n<]{0,200}\(gcc|BOOT_IMAGE=/(?:boot/)?vmlinuz|^(?:[\w.-]{1,60}\s+){0,1}(?:/dev/\w{1,64}|proc|sysfs|tmpfs|overlay)\s+/[\w/]{0,60}\s+(?:ext[234]|xfs|proc|sysfs|tmpfs|overlay|btrfs)\s+rw|127\.0\.0\.1\s+localhost\r?\n|nameserver
+      \d{1,3}(?:\.\d{1,3}){3}|[0-9a-f]{8}:[0-9a-f]{4} [0-9a-f]{8}:[0-9a-f]{4} 0A)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Source Code Disclosure
+    loaded: true
+    f_regex: (<\?php\s[^\r\n]{0,200}|<%@\s*(?:page|taglib|include)\b[^%]{0,200}%>|<%(?!--)[=\s][^%]{1,200}%>|<cf(?:set|query|include|component)\b[^>]{0,200}>|#!/usr/bin/(?:env
+      )?(?:python\d?|perl|ruby|bash|sh|node)\b|<asp:\w{1,64}\s+[^>]{0,100}runat=\"server\"|\bimport\s+(?:java|javax|org\.springframework)\.[\w.*]{1,200};|^\s*package\s+[\w.]{3,100};\s*$|^\s*using
+      System(?:\.\w{1,64}){0,4};)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Exposed VCS / Config File Content
+    loaded: true
+    f_regex: '(^\[core\]\s*\r?\n\s*repositoryformatversion|^ref: refs/heads/[\w./-]{1,100}\s*$|^\[remote
+      \"origin\"\]|^\s*url = (?:https?|git|ssh)://[^\r\n]{1,200}|<wc-entries\b|svn:wc:ra_dav:version-url|^dir\r?\n\d{1,12}\r?\n|\bBud1\x00|\x00\x00\x00\x01Bud1|^#
+      Generated by Mercurial|^\[paths\]\r?\ndefault = |<project\b[^>]{0,200}xmlns=\"http://maven\.apache\.org/POM|\"require\"\s*:\s*\{\s*\"php\"|^\s*\"name\"\s*:\s*\"[^\"]{1,100}\",\s*\r?\n\s*\"version\"\s*:\s*\"[\d.]{1,20}\",\s*\r?\n\s*\"(?:private|description|scripts)\")'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Environment / Config File Exposed
+    loaded: true
+    f_regex: (^(?:APP_KEY|APP_SECRET|DB_PASSWORD|DB_USERNAME|DB_HOST|DATABASE_URL|REDIS_PASSWORD|MAIL_PASSWORD|AWS_SECRET_ACCESS_KEY|SECRET_KEY|JWT_SECRET|STRIPE_SECRET|SENDGRID_API_KEY|MONGO_URI|MONGODB_URI|POSTGRES_PASSWORD|MYSQL_ROOT_PASSWORD|MYSQL_PASSWORD)\s*=\s*[^\r\n]{1,300}|define\(\s*['\"](?:DB_PASSWORD|DB_USER|AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|NONCE_KEY)['\"]\s*,\s*['\"][^'\"]{1,200}['\"]\s*\)|<connectionStrings>|<add\s+name=\"[^\"]{1,100}\"\s+connectionString=\"[^\"]{1,500}\"|<machineKey\s[^>]{0,100}(?:validationKey|decryptionKey)=\"[0-9A-Fa-f]{16,}\"|spring\.datasource\.password\s*[=:]\s*[^\r\n]{1,200}|^\s*(?:password|secret|api_?key|token)\s*:\s*[\"']?[^\s\"'#]{6,200}[\"']?\s*$)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Command Execution Output
+    loaded: true
+    f_regex: '(uid=\d{1,6}\([\w.-]{1,32}\)\s+gid=\d{1,6}\([\w.-]{1,32}\)(?:\s+groups=[^\r\n<]{0,200})?|Linux
+      [\w.-]{1,64} \d{1,12}\.\d{1,12}\.\d{1,12}-?[\w.-]{0,40} #\d{1,12}[^\r\n<]{0,120}GNU/Linux|Windows
+      IP Configuration|Volume Serial Number is [0-9A-F]{4}-[0-9A-F]{4}|Directory of
+      [A-Za-z]:\\[^\r\n<]{0,200}|Microsoft Windows \[Version \d{1,12}\.\d{1,12}\.\d{1,12}(?:\.\d{1,12})?\]|\bnt
+      authority\\(?:system|network service|local service)\b|drwx[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]\s+\d{1,12}\s+\w{1,64}\s+\w{1,64}|PING
+      [\w.-]{1,100} \(\d{1,3}(?:\.\d{1,3}){3}\) \d{1,12}\(\d{1,12}\) bytes of data|\d{1,12}
+      packets transmitted, \d{1,12} (?:packets )?received)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Cloud Metadata Response (SSRF)
+    loaded: true
+    f_regex: (\b(?:ami-id|ami-launch-index|instance-id|instance-type|local-hostname|local-ipv4|public-keys|security-groups|iam/security-credentials|iam/info)\b(?=[\s\S]{0,200}(?:hostname|placement|reservation-id|mac|metrics))|\"Code\"\s*:\s*\"Success\",\s*\"LastUpdated\"|\"AccessKeyId\"\s*:\s*\"ASIA[A-Z0-9]{16}\"|\"Token\"\s*:\s*\"[A-Za-z0-9/+=]{100,}|computeMetadata/v1|metadata\.google\.internal|\"compute\"\s*:\s*\{\s*\"azEnvironment\"|\"vmId\"\s*:\s*\"[0-9a-f-]{36}\"|169\.254\.169\.254|100\.100\.100\.200|169\.254\.170\.2|fd00:ec2::254|\"InstanceId\"\s*:\s*\"i-[0-9a-f]{8,17}\"|\"accountId\"\s*:\s*\"\d{12}\"\s*,\s*\"architecture\")
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response
+    engine: nfa
+    sensitive: false
+  - name: Internal Service Exposed (API response)
+    loaded: true
+    f_regex: (\"tagline\"\s*:\s*\"You Know, for Search\"|\"cluster_name\"\s*:\s*\"[^\"]{1,100}\",\s*\"cluster_uuid\"|\"couchdb\"\s*:\s*\"Welcome\"|It
+      looks like you are trying to access MongoDB over HTTP|\"ApiVersion\"\s*:\s*\"\d\.\d{1,12}\",\s*\"Arch\"|\"DockerRootDir\"\s*:|\"kind\"\s*:\s*\"(?:PodList|SecretList|NamespaceList|NodeList|ConfigMapList|ServiceAccountList|APIVersions|APIResourceList)\"|\"gitVersion\"\s*:\s*\"v\d{1,12}\.\d{1,12}\.\d{1,12}|redis_version:\d|#
+      Server\r?\nredis_version|\"etcdserver\"\s*:\s*\"\d|\"Config\"\s*:\s*\{\s*\"Datacenter\"|\"Member\"\s*:\s*\{\s*\"Name\"|\"health\"\s*:\s*\"(?:green|yellow|red)\"|\"version\"\s*:\s*\{\s*\"number\"\s*:\s*\"\d|#
+      HELP \w{1,64} |# TYPE \w{1,64} (?:counter|gauge|histogram|summary)|\"beans\"\s*:\s*\[\s*\{\s*\"name\"\s*:\s*\"java\.lang|Hadoop
+      Overview|\"clusterInfo\"\s*:\s*\{|jupyter_server|\"kernel_spec\"|\"sessions\"\s*:\s*\[\s*\{\s*\"id\"|\"jmx\"|Jolokia|\"agent\"\s*:\s*\"\d{1,12}\.\d{1,12}\.\d{1,12}\",\s*\"protocol\"|RabbitMQ
+      Management|\"rabbitmq_version\"|\"zookeeper\"|Kubelet|\"podIP\"\s*:|\"hostIP\"\s*:)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Spring Boot Actuator Exposed
+    loaded: true
+    f_regex: (\"_links\"\s*:\s*\{\s*\"self\"\s*:\s*\{\s*\"href\"\s*:\s*\"[^\"]{0,200}/actuator\"|\"activeProfiles\"\s*:\s*\[|\"propertySources\"\s*:\s*\[|\"contexts\"\s*:\s*\{\s*\"[^\"]{1,100}\"\s*:\s*\{\s*\"(?:beans|mappings|liquibaseBeans|flywayBeans)\"|\"dispatcherServlets\"\s*:|\"traces\"\s*:\s*\[\s*\{\s*\"timestamp\"|\"exchanges\"\s*:\s*\[\s*\{\s*\"timestamp\"|\"threads\"\s*:\s*\[\s*\{\s*\"threadName\"|\"configuredLevel\"\s*:|\"liquibaseBeans\"|JAVA
+      PROFILE 1\.0\.[12]|\"names\"\s*:\s*\[\s*\"(?:jvm|process|system|http)\.)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Server Status / Info Pages
+    loaded: true
+    f_regex: '(<title>phpinfo\(\)</title>|<h1 class=\"p\">PHP Version \d|PHP Version
+      \d{1,12}\.\d{1,12}\.\d{1,12}</h1>|Apache Server Status for|Apache Server Information|<title>Server
+      Status</title>|Server Version: Apache|nginx_status|Active connections: \d{1,12}\s+server
+      accepts handled requests|<title>Tomcat Status</title>|JVM Memory|Status for
+      \w{1,64} server|<title>Ruby Settings</title>|CFIDE/administrator|<title>Elmah
+      Error Log|elmah\.axd|trace\.axd|Application Trace|<title>Request Details</title>|Hangfire
+      Dashboard|/__clockwork/|Clockwork|<title>Laravel Telescope</title>|Telescope|<title>Horizon</title>|_debugbar|phpdebugbar|Debug
+      Toolbar|djDebug|django-debug-toolbar|/__webpack_hmr|/rails/info/(?:properties|routes)|<title>Action
+      Controller: Exception caught</title>|Routing Error</h1>)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: GraphQL Introspection / Suggestions
+    loaded: true
+    f_regex: '(\"__schema\"\s*:\s*\{|\"__type\"\s*:\s*\{|\"queryType\"\s*:\s*\{\s*\"name\"|Did
+      you mean [\"''][\w]{1,80}[\"''](?: or [\"''][\w]{1,80}[\"''])?\?|Cannot query
+      field [\"''][\w]{1,80}[\"''] on type|GraphQL introspection is not allowed)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Subdomain Takeover Fingerprint
+    loaded: true
+    f_regex: '(NoSuchBucket|The specified bucket does not exist|There isn''t a GitHub
+      Pages site here|There isn&#39;t a GitHub Pages site here|herokucdn\.com/error-pages/no-such-app\.html|No
+      such app|Sorry, this shop is currently unavailable|Fastly error: unknown domain|The
+      thing you were looking for is no longer here, or never was|Repository not found|Do
+      you want to register \*\.wordpress\.com\?|Domain mapping upgrade for this domain
+      not found|404 Web Site not found|Web App - Unavailable|The resource you are
+      looking for has been removed, had its name changed|This UserVoice subdomain
+      is currently available|No settings were found for this company|Help Center Closed|Trying
+      to access your account\?|The feed has not been found|project not found|is not
+      a registered InCloud YouTrack|Unrecognized domain <strong>|Whatever you were
+      looking for doesn''t currently exist at this address|The gods are wise, but
+      do not know of the site which you seek|Looks like you''ve traveled too far into
+      cyberspace|Uh oh\. That page doesn''t exist|The requested URL was not found
+      on this server\. Want to create a new site\?|This page is reserved for artistic
+      dogs|Oops - We didn''t find your site|NXDOMAIN|InvalidBucketName|AzureContainerNotFound|ResourceNotFound|Project
+      doesnt exist\.\.\. yet!|Site not found · GitHub Pages|404 Not Found - Netlify|Not
+      Found - Request ID:|Deployment not found|DEPLOYMENT_NOT_FOUND|The deployment
+      could not be found on Vercel|Unknown domain|If this is your website and you''ve
+      just created it, try refreshing in a minute)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Java Deserialization (Response)
+    loaded: true
+    f_regex: (rO0AB[A-Za-z0-9+/=]{10,}|\xac\xed\x00\x05|aced0005[0-9a-f]{8,}|H4sIAAAAAAAA[A-Za-z0-9+/=]{20,}|javax\.faces\.ViewState\"?\s+value=\"(?!-?\d{1,12}:-?\d{1,12})[^\"]{20,}|application/x-java-serialized-object)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response
+    engine: nfa
+    sensitive: true
+  - name: .NET ViewState (unencrypted / no MAC check)
+    loaded: true
+    f_regex: (__VIEWSTATE\"?\s+(?:id=\"__VIEWSTATE\"\s+)?value=\"/wE[A-Za-z0-9+/=]{10,})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: JSONP Response
+    loaded: true
+    f_regex: (^\s*(?:/\*\*/\s*)?(?:typeof\s+[\w$.]{1,100}\s*===?\s*'function'\s*&&\s*)?[\w$.\[\]]{1,100}\s*\(\s*[\[{])
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: 'CORS: Wildcard / Null Origin'
+    loaded: true
+    f_regex: (?mi)^(Access-Control-Allow-Origin:[ \t]*(?:\*|null)[ \t]*)\r?$
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: 'CORS: Credentials Allowed'
+    loaded: true
+    f_regex: (?si)\A(?=.{0,20000}?Access-Control-Allow-Credentials:[ \t]*true).{0,20000}?(Access-Control-Allow-Origin:[
+      \t]*[^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Cookie Without HttpOnly
+    loaded: true
+    f_regex: (?mi)^Set-Cookie:[ \t]*((?![^\r\n]*;[ \t]*HttpOnly)[^=\s;]{1,128}=[^\r\n]{0,500})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Cookie Without Secure
+    loaded: true
+    f_regex: (?mi)^Set-Cookie:[ \t]*((?![^\r\n]*;[ \t]*Secure)[^=\s;]{1,128}=[^\r\n]{0,500})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Cookie SameSite=None
+    loaded: true
+    f_regex: (?mi)^Set-Cookie:[ \t]*([^\r\n]{1,500};[ \t]*SameSite=None[^\r\n]{0,200})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Session Cookie Scoped to Parent Domain
+    loaded: true
+    f_regex: (?mi)^Set-Cookie:[ \t]*([^\r\n]{1,500};[ \t]*Domain=\.?[\w-]{1,63}\.[a-z]{2,24}(?:;|[
+      \t]*$)[^\r\n]{0,200})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Weak CSP
+    loaded: true
+    f_regex: (?mi)^(Content-Security-Policy(?:-Report-Only)?:[^\r\n]{0,2000}?(?:'unsafe-inline'|'unsafe-eval'|'unsafe-hashes'|(?<=[
+      :])\*(?=[ ;\r\n])|data:|https?:(?=[ ;])|\*\.(?:googleapis|gstatic|cloudflare|cloudfront|amazonaws|azureedge|jsdelivr|unpkg)\.\w{1,64})[^\r\n]{0,2000})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Dangerous HTTP Methods Allowed
+    loaded: true
+    f_regex: (?mi)^((?:Allow|Access-Control-Allow-Methods|Public):[^\r\n]{0,300}\b(?:PUT|DELETE|TRACE|TRACK|CONNECT|PROPFIND|PROPPATCH|MKCOL|COPY|MOVE|LOCK|UNLOCK|PATCH|SEARCH|DEBUG)\b[^\r\n]{0,300})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: WebDAV Enabled
+    loaded: true
+    f_regex: (?mi)^((?:DAV|MS-Author-Via):[ \t]*[^\r\n]{1,100})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Internal Info in Headers
+    loaded: true
+    f_regex: (?mi)^((?:X-FEServer|X-BEServer|X-CalculatedBETarget|X-DiagInfo|X-Backend-Server|X-Backend|X-Upstream|X-Upstream-Addr|X-Real-Server|X-Origin-Server|X-Server-Name|X-Hostname|X-Host|X-Node|X-Node-Id|X-Pod-Name|X-Instance-Id|X-Container-Id|X-Served-From|X-SourceFiles|X-Debug-Token|X-Debug-Token-Link|X-Debug|X-Debug-Info|X-Trace|X-Internal-[\w-]+|X-Env|X-Environment|X-Stage|X-Proxy-Upstream|X-Original-URL|X-Rewrite-URL|X-Forwarded-Server|X-ChromeLogger-Data|X-ChromePhp-Data|X-Wf-\d[\w-]*|X-Query-Time|X-Database|X-DB-Time|X-Php-Ob-Level|X-Generator-Time|Server-Timing):[
+      \t]*[^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Redirect to External/User-Controlled URL
+    loaded: true
+    f_regex: (?mi)^Location:[ \t]*((?:https?:)?//[^\r\n]{1,1000}|[^\r\n]{0,500}[?&](?:url|redirect|next|return|goto|target|dest|continue|returnUrl|redirect_uri)=[^\r\n]{1,500})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: OAuth Token / Code in Redirect
+    loaded: true
+    f_regex: (?mi)^Location:[ \t]*([^\r\n]{0,1000}[#?&](?:access_token|id_token|code|refresh_token|token|oauth_token|oauth_verifier|SAMLResponse|state)=[^\r\n&]{4,}[^\r\n]{0,500})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Missing HSTS
+    loaded: false
+    f_regex: (?s)\A(?!.{0,30000}?Strict-Transport-Security:)([^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Missing Clickjacking Protection
+    loaded: false
+    f_regex: (?si)\A(?!.{0,30000}?(?:X-Frame-Options:|frame-ancestors))(HTTP/[\d.]{1,3}
+      200[^\r\n]{0,100})(?=.{0,30000}?Content-Type:[ \t]*text/html)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Missing X-Content-Type-Options
+    loaded: false
+    f_regex: (?si)\A(?!.{0,30000}?X-Content-Type-Options:[ \t]*nosniff)([^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Cacheable Sensitive Response
+    loaded: false
+    f_regex: (?si)\A(?=.{0,30000}?Set-Cookie:)(?!.{0,30000}?Cache-Control:[^\r\n]{0,200}(?:no-store|private))([^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: SSRF Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(url|uri|link|href|src|source|domain|host|hostname|site|feed|rss|proxy|fetch|load_?url|image|img|image_?url|img_?url|imageurl|avatar|avatar_?url|icon_?url|logo_?url|webhook|webhook_?url|callback_?url|hook|endpoint|server|remote|remote_?url|data_?uri|file_?url|pdf_?url|preview_?url|import_?url|export_?url|api_?url|base_?url|service_?url|resource|target_?url|open|html|metadata_?url|jwks_?uri|request_?uri|wsdl|xsd|xml|dtd|s3_?url)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Open Redirect Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(redirect|redirect_?uri|redirect_?url|redirect_?to|redir|redir_?url|return|return_?to|return_?url|returnurl|return_?path|next|next_?url|goto|go|target|dest|destination|continue|continue_?url|forward|forward_?url|out|jump|jump_?url|success_?url|fail(?:ure)?_?url|error_?url|cancel_?url|checkout_?url|logout_?url|login_?url|back|back_?url|origin|ref|referrer|callback|location|navigation|service|relaystate|post_?logout_?redirect_?uri|spring-redirect|returnTo|redirectTo)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: LFI / Path Traversal Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(file|files|filename|file_?name|filepath|file_?path|path|pathname|dir|directory|folder|document|doc|docs|template|tpl|include|inc|require|locate|show|load|read|readfile|download|attachment|conf|config|log|logfile|lang|language|layout|module|style|theme|skin|pg|view|content|root|fname|upload|uploads|img_?path|static|resource_?path|report|export|pdf|xsl|xslt)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Command Injection Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(cmd|exec|execute|command|cli|run|shell|sh|bash|daemon|process|proc|ping|ip|ip_?address|addr|address|nslookup|dig|traceroute|whois|func|function|arg|args|argv|option|options|payload|code|eval|system|bin|binary|jump|step|do|action|task|job|script|query_?cmd|filter_?cmd|convert|format_?cmd|mail_?to)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: SQLi-prone Parameters (sort/order/filter)
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(order|order_?by|orderby|sort|sort_?by|sortby|sort_?field|sort_?order|sort_?column|column|columns|col|cols|field|fields|select|direction|group_?by|groupby|having|where|filter|filters|table|tbl|db|database|schema|query|sql|search_?field|criteria|condition)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: yellow
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: IDOR Candidate Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(id|uid|user_?id|userid|account_?id|acct_?id|customer_?id|client_?id|member_?id|profile_?id|person_?id|employee_?id|patient_?id|student_?id|owner_?id|tenant_?id|org_?id|organization_?id|company_?id|team_?id|group_?id|project_?id|order_?id|invoice_?id|payment_?id|transaction_?id|receipt_?id|contract_?id|doc_?id|document_?id|file_?id|attachment_?id|report_?id|ticket_?id|msg_?id|message_?id|comment_?id|post_?id|booking_?id|reservation_?id|address_?id|card_?id|pid|guid|uuid|ref_?id|number|no|num|account|username|email)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: yellow
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Debug / Admin Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(debug|dbg|test|testing|trace|verbose|dev|devmode|dev_?mode|admin|adm|is_?admin|isadmin|root|superuser|su|sudo|internal|hidden|preview|draft|beta|staging|config|cfg|setting|settings|env|environment|mode|access|grant|privilege|role|roles|permission|permissions|show_?errors|display_?errors|xdebug_session_start|XDEBUG_SESSION_START|XDEBUG_SESSION|_debug|__debug__|phpinfo|source|showsource|show_?source|disable_?csrf|bypass|skip|unlock|override|force|load|reset|clone|alter|modify|edit|enable|disable|delete|create|make|rename|exec|execute)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: yellow
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: SSTI / XSS Reflection Parameters
+    loaded: false
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(template|tpl|preview|render|view|layout|page|name|q|query|s|search|keyword|keywords|kw|term|terms|text|msg|message|title|subject|body|content|comment|description|desc|label|greeting|lang|locale|error|err|error_?message|errorMsg|alert|notice|info|status|callback|jsonp|cb|fn|html|markdown|md|email_?template|format|fmt|pattern|expr|expression|el|ognl)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: gray
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: JSONP Callback Parameters
+    loaded: true
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(callback|jsonp|jsonpcallback|jsoncallback|cb|jsonp_callback|_callback|call_back)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: File Upload / Import Parameters
+    loaded: false
+    f_regex: (?:[?&;\"']|(?<=\n)(?=[\w.-]{1,40}=))(upload|uploadfile|upload_?file|file_?upload|attachment|avatar|photo|picture|image|import|import_?file|csv|xml_?file|zip|archive|backup|restore|media|document)[\"']?\s{0,3}[=:]\s{0,3}[\"']?([^&\s\"',}{]{0,300})
+    s_regex: ''
+    format: '{0}={1}'
+    color: gray
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Mass Assignment / Tampering (JSON body)
+    loaded: true
+    f_regex: ([\"'](?:is_?admin|isAdmin|admin|is_?superuser|isSuperuser|is_?staff|isStaff|role|roles|role_?id|roleId|group_?id|groupId|groups|permissions?|privileges?|scopes?|access_?level|accessLevel|user_?type|userType|account_?type|accountType|plan|tier|subscription|is_?verified|isVerified|verified|email_?verified|emailVerified|is_?active|isActive|approved|status|enabled|balance|credit|credits|wallet|points|price|unit_?price|amount|total|discount|coupon|quantity|qty|fee|rate|owner_?id|ownerId|tenant_?id|tenantId|org_?id|orgId|internal|is_?internal|mfa_?enabled|mfaEnabled|otp_?enabled|password_?reset_?token|reset_?token)[\"']\s*:\s*[^,}\]\r\n]{1,80})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request body
+    engine: nfa
+    sensitive: false
+  - name: Serialized Object in Request
+    loaded: true
+    f_regex: (rO0AB[A-Za-z0-9+/=]{10,}|aced0005[0-9a-f]{8,}|(?:^|[=&\s\"'])[OaCs]:\d{1,4}:(?:\"[\w\\]{1,200}\":\d{1,4}:\{|\{)|O%3A\d{1,4}%3A%22|gASV[A-Za-z0-9+/=]{10,}|gAJ[A-Za-z0-9+/=]{10,}|\x80\x04\x95|BAh[A-Za-z0-9+/=]{10,}|AAEAAAD/////[A-Za-z0-9+/=]{10,}|/wEy[A-Za-z0-9+/=]{10,}|!!python/(?:object|name|module)|!!javax\.script|!!java\.net\.URL|\"@type\"\s*:\s*\"[\w.$]{3,200}\"|\"@class\"\s*:\s*\"[\w.$]{3,200}\"|\"\$type\"\s*:\s*\"[\w.,\s`\[\]]{3,300}\"|\"__type\"\s*:\s*\"[\w.:]{3,200}\"|\"py/object\"\s*:|\"_\$\$ND_FUNC\$\$_|\"__proto__\"\s*:|\[\"__proto__\"\]|constructor\[prototype\]|__proto__\[)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: request
+    engine: nfa
+    sensitive: true
+  - name: XML Request Body (XXE candidate)
+    loaded: true
+    f_regex: (?si)((?:Content-Type:[ \t]*(?:application|text)/(?:[\w.+-]*\+)?xml|Content-Type:[
+      \t]*application/soap\+xml|<\?xml[^>]{0,100}\?>|<!DOCTYPE[^>]{0,500}|<soap(?:env)?:Envelope|<!ENTITY))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: File Upload Request
+    loaded: true
+    f_regex: ((?:Content-Disposition:[ \t]*form-data;[^\r\n]{0,300}filename=\"[^\"\r\n]{0,300}\"|Content-Type:[
+      \t]*multipart/form-data))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Upload Form
+    loaded: true
+    f_regex: (<input[^>]{0,300}type=[\"']?file[\"']?[^>]{0,300}>|enctype=[\"']multipart/form-data[\"'])
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Path Traversal Payload in Request
+    loaded: true
+    f_regex: ((?:\.\.|%2e%2e|%252e%252e|\.%2e|%2e\.|%c0%ae%c0%ae|%uff0e%uff0e|\.\.%00|0x2e0x2e)(?:/|\\|%2f|%5c|%252f|%255c|%c0%af|%c1%9c|%u2215|%u2216|;))
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: URL As A Value
+    loaded: true
+    f_regex: (=(?:https?|ftp|file|gopher|dict|ldap|jar|php|data|tftp|ssh2?|netdoc)(?::|%3a)(?://|%2f%2f)?[^&\s\"']{1,500})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: GraphQL Request
+    loaded: true
+    f_regex: (\"query\"\s*:\s*\"\s*(?:query|mutation|subscription|\{)[^\"]{0,200}|[?&]query=(?:query|mutation|%7B|\{)[^&\s]{0,200}|\"operationName\"\s*:\s*\"[\w]{1,100}\")
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: request
+    engine: nfa
+    sensitive: false
+  - name: Request Smuggling Headers
+    loaded: true
+    f_regex: (?mi)^((?:Transfer-Encoding:[ \t]*[^\r\n]*chunked[^\r\n]*\r?\n(?:[^\r\n]+\r?\n){0,50}?Content-Length:[^\r\n]+)|(?:Content-Length:[^\r\n]+\r?\n(?:[^\r\n]+\r?\n){0,50}?Transfer-Encoding:[
+      \t]*[^\r\n]*chunked[^\r\n]*)|Transfer-Encoding[ \t]*:[ \t]*(?!chunked\r?$)[^\r\n]*chunked[^\r\n]*)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request header
+    engine: nfa
+    sensitive: false
+  - name: Host / Override Headers in Request
+    loaded: true
+    f_regex: (?mi)^((?:X-Forwarded-Host|X-Forwarded-Server|X-Host|X-Original-URL|X-Rewrite-URL|X-Override-URL|X-HTTP-Method-Override|X-HTTP-Method|X-Method-Override|X-Originating-IP|X-Remote-IP|X-Remote-Addr|X-Client-IP|X-Real-IP|True-Client-IP|X-Custom-IP-Authorization|X-ProxyUser-Ip|Forwarded):[
+      \t]*[^\r\n]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: request header
+    engine: nfa
+    sensitive: false
+  - name: DOM XSS Sinks
+    loaded: true
+    f_regex: (\.(?:innerHTML|outerHTML)\s*\+?=(?!=)|document\.write(?:ln)?\s*\(|\.insertAdjacentHTML\s*\(|(?<![\w.$])eval\s*\(|new\s+Function\s*\(|set(?:Timeout|Interval)\s*\(\s*[\"'`]|\.srcdoc\s*=|\.createContextualFragment\s*\(|dangerouslySetInnerHTML|v-html\s*=|\[innerHTML\]\s*=|bypassSecurityTrust(?:Html|Script|Style|Url|ResourceUrl)\s*\(|\$sce\.trustAs(?:Html|Js|Url|ResourceUrl)\s*\(|\.(?:html|append|prepend|after|before|replaceWith|wrap)\s*\(\s*(?:decodeURIComponent|location|window\.name|document\.(?:URL|referrer|cookie))|\$\(\s*(?:location|window\.location|document\.location)\.(?:hash|search)|\.setAttribute\s*\(\s*[\"'](?:on\w{1,64}|href|src|srcdoc|formaction|action)[\"']|javascript:\s*[\w$]|execScript\s*\(|\.globalEval\s*\(|\$\.parseHTML\s*\()
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: DOM XSS Sources
+    loaded: true
+    f_regex: ((?:document|window)\.location\.(?:hash|search|href|pathname)|(?<![\w.$])location\.(?:hash|search)|document\.(?:URL|documentURI|baseURI|referrer|cookie)\b|window\.name\b|new\s+URLSearchParams\s*\(|\.getParameter\s*\(|history\.(?:pushState|replaceState)\s*\(|localStorage\.getItem\s*\(|sessionStorage\.getItem\s*\(|event\.data\b|e\.data\b)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: postMessage Handler (check origin)
+    loaded: true
+    f_regex: (addEventListener\s*\(\s*[\"']message[\"']\s*,[^)]{0,200}|onmessage\s*=\s*[\w$(]|\.postMessage\s*\([^)]{0,200}[\"']\*[\"']\s*\))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Client-Side Open Redirect
+    loaded: true
+    f_regex: ((?:window\.|document\.)?location(?:\.href)?\s*=\s*[^;=\r\n]{0,120}(?:location\.(?:hash|search)|getParameter|URLSearchParams|params\.get|query\.\w{1,64}|\$route\.query|router\.query|searchParams\.get)[^;\r\n]{0,120}|location\.(?:replace|assign)\s*\([^)]{0,120}(?:location\.(?:hash|search)|getParameter|URLSearchParams|searchParams\.get|params\.get)[^)]{0,120}\)|window\.open\s*\([^)]{0,120}(?:location\.(?:hash|search)|getParameter|searchParams\.get)[^)]{0,120}\))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Prototype Pollution Gadgets
+    loaded: false
+    f_regex: ((?:\bmerge|\bextend|\bdefaultsDeep|\bset|\bsetWith|\bzipObjectDeep|deepmerge|\$\.extend\s*\(\s*true)\s*\([^)]{0,120}(?:location|JSON\.parse|req\.(?:body|query))|__proto__|constructor\s*\[\s*[\"']prototype[\"']\s*\]|Object\.prototype\[)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Debug Mode Enabled (JS/Config)
+    loaded: true
+    f_regex: ([\"']?(?:debug|debugMode|debug_mode|isDebug|is_debug|DEBUG|devMode|dev_mode|isDev|enableDebug|APP_DEBUG|showErrors|display_errors|verbose)[\"']?\s*[:=]\s*(?:true|1|[\"'](?:true|1|on|yes)[\"']|!0)(?![\w]))
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Hidden / Disabled Elements
+    loaded: false
+    f_regex: (<(?:input|button|select|textarea|a|div|li)[^>]{0,300}\b(?:disabled|hidden|readonly)\b(?:=[\"']?[\w-]*[\"']?)?[^>]{0,300}>|<[^>]{1,200}style=[\"'][^\"']{0,100}display\s*:\s*none[^\"']{0,100}[\"'][^>]{0,200}>)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Sensitive Endpoints in Content
+    loaded: true
+    f_regex: ([\"'`(\s](/(?:admin(?:istrator)?|manage(?:r|ment)?(?:/html)?|console|dashboard|backoffice|back-office|internal|private|debug|_debug|test|dev|staging|actuator(?:/[\w-]{1,30})?|jolokia|heapdump|env|trace|metrics|swagger(?:-ui)?(?:\.html)?|api-docs|v[23]/api-docs|graphql|graphiql|h2-console|phpmyadmin|adminer(?:\.php)?|phpinfo\.php|info\.php|server-status|server-info|jmx-console|web-console|invoker/\w{1,64}|_profiler|debug/pprof|\.env|\.git(?:/config|/HEAD)?|\.svn|\.DS_Store|config\.(?:php|json|ya?ml|js)|web\.config|wp-config\.php(?:\.bak)?|backup|backups|dump|export|install(?:er)?(?:\.php)?|setup(?:\.php)?|upgrade|cgi-bin|xmlrpc\.php|elmah\.axd|trace\.axd|telescope|horizon|_ignition|__clockwork|rails/info|druid|nacos|solr|jenkins|grafana|kibana|prometheus|rabbitmq|airflow|jupyter|kafka|zipkin|eureka|hystrix|portainer|traefik|vault|consul)(?:/[^\"'`\s<>)]{0,200})?)[\"'`)\s])
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: JWT alg=none
+    loaded: true
+    f_regex: (eyJ(?:hbGciOiJub25lI|hbGciOiJOb25lI|hbGciOiJOT05FI|hbGciOiAibm9uZS|0eXAiOiJKV1QiLCJhbGciOiJub25lI|0eXAiOiJKV1QiLCAiYWxnIjogIm5vbmUi)[A-Za-z0-9_-]{0,500}\.[A-Za-z0-9_-]{2,5000}\.?[A-Za-z0-9_-]{0,1000})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: JWT with Symmetric Alg (HS*)
+    loaded: false
+    f_regex: (eyJ(?:hbGciOiJIUzI1NiI|hbGciOiJIUzM4NCI|hbGciOiJIUzUxMiI|0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9|0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9)[A-Za-z0-9_-]{0,500}\.[A-Za-z0-9_-]{2,5000}\.[A-Za-z0-9_-]{10,1000})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Session ID / Token in URL
+    loaded: true
+    f_regex: ((?:;jsessionid=|;phpsessid=|[?&](?:sid|sessid|session|sessionid|session_id|session_token|PHPSESSID|JSESSIONID|ASPSESSIONID\w*|token|auth|auth_token|authtoken|access_token|accesstoken|id_token|jwt|bearer|api_?key|apikey|key|secret|signature|sig|ticket|code|otp|oauth_token|refresh_token|reset_token|password_reset_token|invite_token|magic_link|login_token)=)[^&\s#\"'<>]{8,500})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request line
+    engine: nfa
+    sensitive: false
+  - name: Password in URL
+    loaded: true
+    f_regex: ([?&](?:pass|password|passwd|pwd|passwort|mot_?de_?passe|mdp|secret|old_?password|new_?password|confirm_?password|pin|passcode)=[^&\s#]{1,200})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: request line
+    engine: nfa
+    sensitive: false
+  - name: Credentials in Request (Basic Auth)
+    loaded: true
+    f_regex: (?mi)^(Authorization:[ \t]*Basic[ \t]+[A-Za-z0-9+/=]{4,500})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: request header
+    engine: nfa
+    sensitive: false
+  - name: Login / Auth Form
+    loaded: true
+    f_regex: (<form[^>]{0,500}>[^<]{0,2000}(?:<(?!/form>)[^<]{0,2000}){0,60}?type=[\"']?password[\"']?)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Autocomplete Enabled on Password
+    loaded: false
+    f_regex: (<input(?![^>]{0,400}autocomplete=[\"']?(?:off|new-password|current-password)[\"']?)[^>]{0,400}type=[\"']?password[\"']?[^>]{0,400}>)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Password Prefilled in HTML
+    loaded: true
+    f_regex: (<input[^>]{0,400}type=[\"']?password[\"']?[^>]{0,400}value=[\"'](?![\"'])[^\"']{1,200}[\"'][^>]{0,200}>|<input[^>]{0,400}value=[\"'](?![\"'])[^\"']{1,200}[\"'][^>]{0,400}type=[\"']?password[\"']?[^>]{0,200}>)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: CAPTCHA / OTP / Reset Flow
+    loaded: true
+    f_regex: ([?&\"'](?:captcha|captcha_?code|verify_?code|verification_?code|verifycode|otp|otp_?code|mfa_?code|2fa_?code|totp|sms_?code|reset_?code|reset_?token|activation_?code|pin)[\"']?\s{0,3}[=:]\s{0,3}[\"']?[^&\s\"',}]{1,100})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: any
+    engine: nfa
+    sensitive: false
+- group: Basic Information
+  rule:
+  - name: Linkfinder (Endpoints & URLs)
+    loaded: true
+    f_regex: (?:\"|'|`)((?:[a-zA-Z]{1,10}://|//)[^\"'`/\s<>]{1,253}\.[a-zA-Z]{2,24}[^\"'`\s<>]{0,500}|(?:/|\.\./|\./)[^\"'`><,;|*()(%$^/\\\[\]\s][^\"'`><,;|()\s]{1,500}|[a-zA-Z0-9_\-/]{1,200}/[a-zA-Z0-9_\-/.]{1,200}\.(?:[a-zA-Z]{1,4}|action|aspx|jspx)(?:[?#][^\"'`\s<>]{0,500})?|[a-zA-Z0-9_\-]{1,100}\.(?:php|asp|aspx|jsp|jspx|json|action|html|htm|js|txt|xml|do|cgi|pl|py|rb|cfm)(?:[?#][^\"'`\s<>]{0,500})?)(?:\"|'|`)
+    s_regex: ^((?!.*\.(?:png|jpe?g|gif|svg|ico|webp|bmp|woff2?|ttf|eot|otf|css|mp4|mp3|webm)(?:\?.*)?$)(?!(?:text|application|image|audio|video|font|multipart)/[\w.+-]+$).*)$
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: API Endpoints
+    loaded: true
+    f_regex: '[\"''`]((?:https?://[^\"''`\s/<>]{1,253})?/(?:api|apis|rest|restapi|v\d{1,2}|graphql|gql|rpc|jsonrpc|ws|wss|service|services|svc|internal|private|admin|backend|bff|gateway|oauth2?|auth|sso|openid|user|users|account|accounts|me|profile)(?:/[^\"''`\s<>]{0,300})?)[\"''`]'
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Request URI
+    loaded: true
+    f_regex: ' ((?![^ ]{0,2000}\.(?:js|css|png|jpe?g|gif|svg|ico|woff2?|ttf|map)(?:\?[^
+      ]{0,2000})? )/[^ ]{0,2000}) HTTP/'
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: request line
+    engine: nfa
+    sensitive: false
+  - name: 302 Location
+    loaded: true
+    f_regex: (?mi)^Location:[ \t]*([^\r\n]{1,2000})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: All URL
+    loaded: false
+    f_regex: (https?://[-A-Za-z0-9+&@#/%?=~_|!:,.;\u00C0-\u024F\u4E00-\u9FFF]{3,2000}[-A-Za-z0-9+&@#/%=~_|])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: URL Schemes / Deep Links
+    loaded: true
+    f_regex: (?<![\w.+-])((?!(?:https?|ftp|data|javascript|mailto|tel|about|blob|chrome|file|ws|wss|sms|urn|xmlns|xlink)\b)[a-z][a-z0-9+.-]{2,30}://[\w\-+&@#/%?=~|!:,.;]{1,500})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Router / SPA Routes
+    loaded: true
+    f_regex: ((?:\$router\.push|router\.push|this\.router\.navigate|navigate|history\.push|redirectTo|path)\s*[:(]\s*\(?\s*[\"'`]/[\w/:.\-{}*]{1,200}[\"'`])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Robots.txt Disallow
+    loaded: true
+    f_regex: (?mi)^(?:Dis)?allow:[ \t]*(/[^\r\n#]{1,500})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Sitemap / Security.txt Entries
+    loaded: false
+    f_regex: (?mi)^(?:Sitemap|Contact|Policy|Hiring|Acknowledgments|Canonical):[ \t]*([^\r\n]{3,500})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Content-Security-Policy Domains
+    loaded: false
+    f_regex: (?mi)^Content-Security-Policy(?:-Report-Only)?:[ \t]*([^\r\n]{1,4000})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: Analytics / Tracking IDs
+    loaded: true
+    f_regex: (?<![\w-])((?:UA-\d{4,10}-\d{1,4}|G-[A-Z0-9]{8,12}|GTM-[A-Z0-9]{5,9}|AW-\d{9,11}|DC-\d{7,9}|ca-pub-\d{10,20}|pub-\d{16}|fbq\(\s*[\"']init[\"']\s*,\s*[\"']\d{10,20}))(?![\w-])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: HTML Comments
+    loaded: false
+    f_regex: (<!--[\s\S]{1,2000}?-->)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Hidden Form Fields
+    loaded: true
+    f_regex: (<input[^>]{0,300}type=[\"']?hidden[\"']?[^>]{0,300}>)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Storage / Cookie Keys in JS
+    loaded: true
+    f_regex: ((?:localStorage|sessionStorage)\.(?:setItem|getItem|removeItem)\s*\(\s*[\"'`][^\"'`]{1,100}[\"'`]|(?:setCookie|Cookies\.set|Cookies\.get|\$\.cookie|document\.cookie\s*=)\s*\(?\s*[\"'`][^\"'`=;]{1,100})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: UUID / GUID
+    loaded: false
+    f_regex: (?<![\w-])([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})(?![\w-])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Usernames / Login Fields
+    loaded: true
+    f_regex: ([\"'](?:username|user_?name|login|user_?login|account_?name|uid|samaccountname|upn|userPrincipalName|display_?name|created_?by|updated_?by|modified_?by|owner|author)[\"']\s*:\s*[\"'][^\"']{2,100}[\"'])
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Mobile / Phone Fields
+    loaded: true
+    f_regex: ([\"'](?:mobile|phone|phone_?number|tel|telephone|cell|portable|msisdn|whatsapp)[\"']\s*:\s*[\"']?\+?[\d
+      ().-]{6,25}[\"']?)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Address Fields
+    loaded: true
+    f_regex: ([\"'](?:address|street|street_?address|address_?line\d?|adresse|rue|postal_?code|zip_?code|zipcode|code_?postal|city|ville)[\"']\s*:\s*[\"'][^\"']{2,200}[\"'])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: WebSocket Endpoints
+    loaded: true
+    f_regex: ((?:new\s+WebSocket\s*\(\s*[\"'`]|[\"'`])wss?://[^\"'`\s<>]{3,500})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: response body
+    engine: nfa
+    sensitive: false
+- group: Sensitive Information
+  rule:
+  - name: AWS Access Key ID
+    loaded: true
+    f_regex: (?<![A-Z0-9])((?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA|AGPA|AIDA|AIPA|ANPA|ANVA|APKA|AROA)[A-Z2-7]{16})(?![A-Z0-9])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: AWS Secret Access Key
+    loaded: true
+    f_regex: (?:aws|amazon|amz)[\w.-]{0,30}?(?:secret|private)[\w.-]{0,20}?(?:key)?[\"']?\s{0,5}[:=,>]{1,3}\s{0,5}[\"']?([A-Za-z0-9/+]{40})(?![A-Za-z0-9/+=])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: AWS Session Token
+    loaded: true
+    f_regex: (?:aws[_-]?session[_-]?token|x-amz-security-token|SessionToken)[\"']?\s{0,5}[:=]\s{0,5}[\"']?((?:IQoJb3JpZ2lu|FwoGZXIvYXdz|AgoJb3JpZ2lu)[A-Za-z0-9/+=]{100,})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: AWS ARN / Account ID
+    loaded: true
+    f_regex: (arn:aws[\w-]{0,10}:[\w-]{2,40}:[\w-]{0,30}:\d{12}:[^\s\"'<>,]{1,300})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: AWS Cognito / API Gateway / Lambda URL
+    loaded: true
+    f_regex: (?<![\w.-])((?:[a-z]{2}(?:-gov)?-[a-z]+-\d:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|(?:[a-z]{2}-[a-z]+-\d_[A-Za-z0-9]{9})(?![A-Za-z0-9])|[a-z0-9]{10}\.execute-api\.[a-z0-9-]{4,20}\.amazonaws\.com(?:/[\w./-]{0,200})?|[a-z0-9]{32}\.lambda-url\.[a-z0-9-]{4,20}\.on\.aws|[\w-]{1,63}\.auth\.[a-z0-9-]{4,20}\.amazoncognito\.com)
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: AWS MWS / Other AWS Keys
+    loaded: true
+    f_regex: (amzn\.mws\.[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Google API Key
+    loaded: true
+    f_regex: (AIza[0-9A-Za-z_-]{35})(?![0-9A-Za-z_-])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Google OAuth Client ID / Secret / Token
+    loaded: true
+    f_regex: (\d{6,20}-[0-9a-z_]{32}\.apps\.googleusercontent\.com|GOCSPX-[A-Za-z0-9_-]{28}|ya29\.[0-9A-Za-z_-]{20,1500}|1//0[0-9A-Za-z_-]{30,500})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: GCP Service Account JSON
+    loaded: true
+    f_regex: (\"type\"\s*:\s*\"service_account\"|\"private_key_id\"\s*:\s*\"[0-9a-f]{40}\"|\"client_email\"\s*:\s*\"[\w.-]{1,100}@[\w-]{1,100}\.iam\.gserviceaccount\.com\")
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Firebase / FCM Keys
+    loaded: true
+    f_regex: (?<![\w.-])((?:[\w-]{1,100}\.firebaseio\.com|[\w-]{1,100}\.firebaseapp\.com|[\w-]{1,100}\.appspot\.com|firebasestorage\.googleapis\.com/v0/b/[\w.-]{1,100})|AAAA[A-Za-z0-9_-]{7}:APA91[A-Za-z0-9_-]{100,200})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Azure Storage Connection String / Key
+    loaded: true
+    f_regex: (DefaultEndpointsProtocol=https?;AccountName=[\w-]{1,64};AccountKey=[A-Za-z0-9+/=]{86,88}(?:;EndpointSuffix=[\w.]{1,60})?|AccountKey=[A-Za-z0-9+/]{86}==)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Azure SAS Token
+    loaded: true
+    f_regex: ((?:sv=\d{4}-\d{2}-\d{2}|se=\d{4}-\d{2}-\d{2}[^&\s\"']{0,20}|sp=[racwdlxtmeop]{1,15})(?:&(?:amp;)?[\w%-]{1,10}=[^&\s\"'<>]{1,200}){1,15}?&(?:amp;)?sig=[A-Za-z0-9%+/=]{20,200})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Azure AD Client Secret / Connection Strings
+    loaded: true
+    f_regex: ((?<![\w~.-])[a-zA-Z0-9_~.-]{3}\dQ~[a-zA-Z0-9_~.-]{31,34}(?![\w~.-])|Endpoint=sb://[\w.-]{1,100}\.servicebus\.windows\.net/;SharedAccessKeyName=[^;]{1,100};SharedAccessKey=[A-Za-z0-9+/=]{20,100}|AccountEndpoint=https://[\w.-]{1,100}\.documents\.azure\.com:\d{1,5}/;AccountKey=[A-Za-z0-9+/=]{40,100}|HostName=[\w.-]{1,100}\.azure-devices\.net;[^\s\"']{0,100}SharedAccessKey=[A-Za-z0-9+/=]{20,100}|InstrumentationKey=[0-9a-f-]{36})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Azure / Microsoft Endpoints
+    loaded: true
+    f_regex: (?<![\w.-])((?:[a-z0-9-]{3,63}\.(?:blob|file|queue|table|dfs)\.core\.windows\.net|[a-z0-9-]{1,63}\.(?:azurewebsites\.net|azure-api\.net|vault\.azure\.net|database\.windows\.net|servicebus\.windows\.net|azurecr\.io|documents\.azure\.com|search\.windows\.net|scm\.azurewebsites\.net)))
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Alibaba Cloud AccessKey
+    loaded: true
+    f_regex: (?<![A-Za-z0-9])(LTAI[A-Za-z0-9]{12,20})(?![A-Za-z0-9])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Tencent Cloud SecretId
+    loaded: true
+    f_regex: (?<![A-Za-z0-9])(AKID[A-Za-z0-9]{13,40})(?![A-Za-z0-9])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Other Cloud Keys (DO/Heroku/IBM/Oracle/Scaleway/OVH/Linode)
+    loaded: true
+    f_regex: ((?:dop|doo|dor)_v1_[a-f0-9]{64}|(?:heroku)[\w.-]{0,20}[\"']?\s{0,5}[:=]\s{0,5}[\"']?[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|HRKU-[A-Za-z0-9_-]{60}|ocid1\.[a-z]{2,30}\.oc\d\.[a-z0-9-]{0,30}\.[a-z0-9]{40,70}|SCW[A-Z0-9]{17}(?![A-Z0-9])|(?:ovh|linode)[\w.-]{0,20}[\"']?\s{0,5}[:=]\s{0,5}[\"']?[A-Za-z0-9]{32,64})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Cloud Storage Bucket URL
+    loaded: true
+    f_regex: (?<![\w.-])((?:[a-z0-9][a-z0-9.-]{1,62}\.s3(?:[.-](?:website[.-])?[a-z0-9-]{1,20})?\.amazonaws\.com(?:\.cn)?|s3(?:[.-][a-z0-9-]{1,20})?\.amazonaws\.com(?:\.cn)?/[a-z0-9][a-z0-9.-]{1,62}|s3://[a-z0-9][a-z0-9.-]{1,62}|storage\.googleapis\.com/[a-z0-9][\w.-]{1,220}|[a-z0-9][\w.-]{1,62}\.storage\.googleapis\.com|gs://[a-z0-9][\w.-]{1,220}|[a-z0-9-]{1,63}\.(?:[a-z0-9-]{1,20}\.)?digitaloceanspaces\.com|[a-z0-9-]{1,63}\.oss-[a-z0-9-]{1,30}\.aliyuncs\.com|[a-z0-9-]{1,63}\.cos\.[a-z0-9-]{1,30}\.myqcloud\.com|[a-z0-9-]{1,63}\.r2\.(?:cloudflarestorage\.com|dev)|[a-z0-9-]{1,63}\.(?:s3\.)?[a-z0-9-]{1,20}\.wasabisys\.com|[a-z0-9-]{1,63}\.(?:s3\.)?[a-z0-9-]{1,20}\.backblazeb2\.com|f\d{3}\.backblazeb2\.com/file/[\w.-]{1,100}))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: GitHub Token
+    loaded: true
+    f_regex: ((?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,255}|github_pat_[A-Za-z0-9_]{82})(?![A-Za-z0-9_])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: GitLab Token
+    loaded: true
+    f_regex: ((?:glpat|gloas|gldt|glrt|glcbt|glptt|glft|glimt|glagent|glsoat|glffct)-[A-Za-z0-9_-]{20,64}|GR1348941[A-Za-z0-9_-]{20})(?![A-Za-z0-9_-])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Bitbucket / Atlassian Token
+    loaded: true
+    f_regex: (ATATT3[A-Za-z0-9_=-]{180,260}|ATCTT3[A-Za-z0-9_=-]{180,260}|ATBB[A-Za-z0-9_=.-]{28,40})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: CI/CD & Registry Tokens
+    loaded: true
+    f_regex: (npm_[A-Za-z0-9]{36}|pypi-AgEIcHlwaS5vcmc[A-Za-z0-9_-]{50,1000}|oy2[a-z0-9]{43}|dckr_pat_[A-Za-z0-9_-]{27,40}|rubygems_[a-f0-9]{48}|CIRCLECI_[A-Z_]{0,20}TOKEN\s*[:=]\s*[^\s]{20,}|_authToken\s*=\s*[^\s\"']{10,200}|//registry\.npmjs\.org/:_authToken=[^\s]{10,200}|(?:TRAVIS|DRONE|BUILDKITE|JENKINS|TEAMCITY|BAMBOO|SONAR|CODECOV|SNYK)_[A-Z_]{0,20}(?:TOKEN|KEY|SECRET|PASSWORD)\s*[:=]\s*[\"']?[^\s\"']{8,200}|sqp_[a-f0-9]{40}|squ_[a-f0-9]{40}|sqa_[a-f0-9]{40})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: HashiCorp / Infra Tokens
+    loaded: true
+    f_regex: (hvs\.[A-Za-z0-9_-]{90,300}|hvb\.[A-Za-z0-9_-]{130,300}|s\.[A-Za-z0-9]{24}(?![\w.])(?=[\s\"'])|[A-Za-z0-9]{14}\.atlasv1\.[A-Za-z0-9_=-]{60,70}|dp\.(?:pt|st|sa|ct|scim|audit)\.[A-Za-z0-9]{40,44}|pul-[a-f0-9]{40}|tfp_[A-Za-z0-9]{40,60}|AGE-SECRET-KEY-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{58})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Observability Tokens (Sentry/Datadog/NewRelic/Grafana/Dynatrace)
+    loaded: true
+    f_regex: (https://[0-9a-f]{32}(?::[0-9a-f]{32})?@(?:o\d{1,10}\.)?(?:ingest\.)?(?:[\w-]{1,30}\.)?sentry\.io/\d{1,10}|sntrys_[A-Za-z0-9+/=_-]{60,300}|NRAK-[A-Z0-9]{27}|NRJS-[a-f0-9]{19}|NRII-[A-Za-z0-9_-]{32}|[a-f0-9]{36}NRAL|glc_[A-Za-z0-9+/]{32,400}={0,2}|glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8}|dt0c01\.[A-Z0-9]{24}\.[A-Z0-9]{64}|(?:dd|datadog)[\w.-]{0,20}(?:api|app)[\w.-]{0,10}key[\"']?\s{0,5}[:=]\s{0,5}[\"']?[a-f0-9]{32,40})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Slack Token / Webhook
+    loaded: true
+    f_regex: (xox[abposre]-(?:\d{1,20}-){1,3}[0-9A-Za-z-]{10,100}|xapp-\d-[A-Z0-9]{9,12}-\d{10,14}-[a-f0-9]{64}|https://hooks\.slack\.com/(?:services|workflows|triggers)/T[A-Z0-9]{8,12}/[A-Z0-9]{8,12}/[A-Za-z0-9]{20,40})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Discord Token / Webhook
+    loaded: true
+    f_regex: (https://(?:ptb\.|canary\.)?discord(?:app)?\.com/api/webhooks/\d{17,20}/[\w-]{60,80}|(?<![\w.-])[MNO][A-Za-z\d]{23,25}\.[\w-]{6}\.[\w-]{27,38}(?![\w.-]))
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Telegram Bot Token
+    loaded: true
+    f_regex: (?<![\d:])(\d{8,10}:AA[0-9A-Za-z_-]{33})(?![\w-])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Microsoft Teams / Office Webhook
+    loaded: true
+    f_regex: (https://[\w-]{1,60}\.webhook\.office\.com/webhookb2/[^\s\"'<>]{20,500}|https://[\w-]{1,60}\.logic\.azure\.com:443/workflows/[^\s\"'<>]{20,500})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Twilio / SendGrid / Mailgun / Mailchimp / Postmark
+    loaded: true
+    f_regex: ((?<![A-Za-z0-9])SK[0-9a-fA-F]{32}(?![A-Za-z0-9])|(?<![A-Za-z0-9])AC[a-f0-9]{32}(?![A-Za-z0-9])|SG\.[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}|key-[0-9a-zA-Z]{32}(?![0-9a-zA-Z])|[0-9a-f]{32}-us\d{1,2}(?![\w])|(?:postmark|mandrill|mailjet|sparkpost|brevo|sendinblue)[\w.-]{0,20}[\"']?\s{0,5}[:=]\s{0,5}[\"']?[A-Za-z0-9_-]{20,80}|xkeysib-[a-f0-9]{64}-[A-Za-z0-9]{16})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Payment Keys (Stripe/PayPal/Square/Adyen/Razorpay)
+    loaded: true
+    f_regex: ((?:sk|rk)_(?:live|test)_[0-9a-zA-Z]{24,247}|whsec_[A-Za-z0-9]{32,64}|access_token\$production\$[0-9a-z]{16}\$[0-9a-f]{32}|sq0atp-[0-9A-Za-z_-]{22}|sq0csp-[0-9A-Za-z_-]{43}|EAAA[a-zA-Z0-9_-]{60}|AQE[a-zA-Z0-9_-]{100,200}|rzp_(?:live|test)_[A-Za-z0-9]{14}|FLWSECK(?:_TEST)?-[a-f0-9]{32}-X|shippo_(?:live|test)_[a-f0-9]{40}|(?:paypal|braintree)[\w.-]{0,20}(?:secret|client_?secret)[\"']?\s{0,5}[:=]\s{0,5}[\"']?[A-Za-z0-9_-]{30,90})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Stripe / Mapbox Publishable Keys
+    loaded: true
+    f_regex: (pk_(?:live|test)_[0-9a-zA-Z]{24,247}|pk\.eyJ[A-Za-z0-9_-]{20,300}\.[A-Za-z0-9_-]{20,100})
+    s_regex: ''
+    format: '{0}'
+    color: cyan
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Mapbox Secret Token
+    loaded: true
+    f_regex: (sk\.eyJ[A-Za-z0-9_-]{20,300}\.[A-Za-z0-9_-]{20,100})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Shopify Tokens
+    loaded: true
+    f_regex: (shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Social / Ads API Tokens (Facebook/Twitter/LinkedIn)
+    loaded: true
+    f_regex: (EAACEdEose0cBA[0-9A-Za-z]{20,500}|EAA[BGIZ][0-9A-Za-z]{80,500}|AAAAAAAAAAAAAAAAAAAAA[A-Za-z0-9%]{30,200}|(?:facebook|fb)[\w.-]{0,20}(?:secret|app_?secret)[\"']?\s{0,5}[:=]\s{0,5}[\"']?[a-f0-9]{32}|(?:twitter|tw)[\w.-]{0,20}(?:secret|consumer_?secret)[\"']?\s{0,5}[:=]\s{0,5}[\"']?[A-Za-z0-9]{35,50}|(?:linkedin)[\w.-]{0,20}secret[\"']?\s{0,5}[:=]\s{0,5}[\"']?[A-Za-z0-9]{16})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: AI Provider Keys (OpenAI/Anthropic/HF/...)
+    loaded: true
+    f_regex: (sk-(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]{20,200}T3BlbkFJ[A-Za-z0-9_-]{20,200}|sk-proj-[A-Za-z0-9_-]{80,200}|sk-ant-(?:api03|admin01|sid01)-[A-Za-z0-9_-]{80,120}(?:AA)?|hf_[A-Za-z]{34}|gsk_[A-Za-z0-9]{52}|pplx-[A-Za-z0-9]{48}|r8_[A-Za-z0-9]{37}|xai-[A-Za-z0-9]{80}|AIza[0-9A-Za-z_-]{35}(?=[\s\S]{0,50}generativelanguage)|co-[A-Za-z0-9]{40}(?![A-Za-z0-9])|nvapi-[A-Za-z0-9_-]{64})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Productivity SaaS Tokens (Notion/Airtable/Linear/Figma/Postman/Asana)
+    loaded: true
+    f_regex: (secret_[A-Za-z0-9]{43}(?![A-Za-z0-9])|ntn_[A-Za-z0-9]{40,50}|pat[A-Za-z0-9]{14}\.[a-f0-9]{64}|lin_api_[a-zA-Z0-9]{40}|lin_oauth_[a-f0-9]{64}|figd_[A-Za-z0-9_-]{40,60}|PMAK-[a-f0-9]{24}-[a-f0-9]{34}|[0-9]/[0-9]{16}:[a-f0-9]{32}|xoxe\.xoxp-[\w-]{100,200}|dapi[a-f0-9]{32}(?:-\d)?|ATCTT3[\w=-]{100,})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Algolia / Search Keys
+    loaded: true
+    f_regex: (?:algolia|x-algolia-api-key|apiKey)[\w.-]{0,20}[\"']?\s{0,5}[:=]\s{0,5}[\"']([a-f0-9]{32})[\"']
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Okta / Auth0 / Keycloak Secrets
+    loaded: true
+    f_regex: (?:okta|auth0|keycloak|cognito|onelogin|ping)[\w.-]{0,30}(?:secret|token|api_?key|client_?secret)[\"']?\s{0,5}[:=]\s{0,5}[\"']?([A-Za-z0-9_\-.~]{20,100})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Private Key
+    loaded: true
+    f_regex: '(-----BEGIN[ A-Z0-9]{0,30} PRIVATE KEY(?: BLOCK)?-----|PuTTY-User-Key-File-\d:
+      [\w-]{3,30}|-----BEGIN OPENSSH PRIVATE KEY-----|-----BEGIN PGP PRIVATE KEY BLOCK-----)'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Certificate / Public Key
+    loaded: true
+    f_regex: (-----BEGIN (?:CERTIFICATE|PUBLIC KEY|RSA PUBLIC KEY|CERTIFICATE REQUEST|NEW
+      CERTIFICATE REQUEST|PGP PUBLIC KEY BLOCK)-----)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: SSH Public Key
+    loaded: true
+    f_regex: '((?:ssh-(?:rsa|ed25519|dss)|ecdsa-sha2-nistp(?:256|384|521)) AAAA[0-9A-Za-z+/]{60,800}={0,2}(?:
+      [^\s\"''<>]{1,100})?)'
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: JSON Web Token
+    loaded: true
+    f_regex: (eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{0,1000}|eyJ[A-Za-z0-9_/+-]{10,}\.[A-Za-z0-9._/+-]{10,})
+    s_regex: ''
+    format: '{0}'
+    color: green
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: JWE / Encrypted Token
+    loaded: false
+    f_regex: (eyJ[A-Za-z0-9_-]{10,500}\.[A-Za-z0-9_-]{0,1000}\.[A-Za-z0-9_-]{10,100}\.[A-Za-z0-9_-]{10,10000}\.[A-Za-z0-9_-]{10,100})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Bearer / Basic Authorization (in response)
+    loaded: true
+    f_regex: ((?:basic|bearer|token|digest|negotiate|ntlm|apikey|api-key)\s+[A-Za-z0-9=:_+/.~-]{12,1000})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: API Key Headers
+    loaded: true
+    f_regex: (?mi)^((?:X-Api-Key|Api-Key|X-API-Token|X-Auth-Token|X-Access-Token|X-Auth-Key|X-Secret-Key|X-Client-Secret|X-Amz-Security-Token|X-Goog-Api-Key|Ocp-Apim-Subscription-Key|X-Functions-Key|X-Shopify-Access-Token|X-Vault-Token|PRIVATE-TOKEN|X-Gitlab-Token|X-Consul-Token|X-Nomad-Token|X-Algolia-API-Key|X-RapidAPI-Key|X-Parse-Master-Key|X-Parse-REST-API-Key|Authorization-Token|X-CSRF-Token|X-XSRF-TOKEN):[
+      \t]*[^\r\n]{4,1000})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any header
+    engine: nfa
+    sensitive: false
+  - name: OAuth Client Secret / Tokens
+    loaded: true
+    f_regex: ([\"'&?](?:client_secret|refresh_token|access_token|id_token|app_secret|consumer_secret)[\"']?\s{0,3}[=:]\s{0,3}[\"']?[A-Za-z0-9._~+/=-]{12,2000})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Password Hash
+    loaded: true
+    f_regex: ((?<![\w$])\$2[abxy]?\$\d{2}\$[./A-Za-z0-9]{53}|\$argon2(?:id|i|d)\$v=\d{1,3}\$m=\d{1,10},t=\d{1,4},p=\d{1,3}\$[A-Za-z0-9+/=]{10,100}\$[A-Za-z0-9+/=]{10,200}|(?<![\w$])\$[156]\$(?:rounds=\d{1,8}\$)?[./A-Za-z0-9]{1,16}\$[./A-Za-z0-9]{22,86}|(?<![\w$])\$y\$[./A-Za-z0-9]{1,10}\$[./A-Za-z0-9]{1,40}\$[./A-Za-z0-9]{43}|pbkdf2_sha256\$\d{1,8}\$[\w./+]{1,100}\$[A-Za-z0-9+/=]{20,100}|\{(?:SSHA|SSHA256|SSHA512|SHA|SMD5|MD5|CRYPT|PBKDF2(?:-SHA\d{3})?)\}[A-Za-z0-9+/=$.]{12,300}|(?<![\w$])\$P\$[./A-Za-z0-9]{31}|(?<![\w$])\$H\$[./A-Za-z0-9]{31}|sha1\$[a-z0-9]{1,20}\$[a-f0-9]{40}|md5\$[a-z0-9]{1,20}\$[a-f0-9]{32}|scrypt:\d{1,8}:\d{1,3}:\d{1,3}\$[A-Za-z0-9+/=]{4,100}\$[a-f0-9]{64,256})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Hash-like Values in Password Fields
+    loaded: true
+    f_regex: '[\"'']?(?:password|passwd|pwd|pass|hash|password_?hash|pw_?hash|digest)[\"'']?\s{0,3}[:=]\s{0,3}[\"'']?((?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64}|[a-f0-9]{128})(?![a-f0-9]))'
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Credentials in URL
+    loaded: true
+    f_regex: (?<![\w+.-])((?:[a-z][a-z0-9+.-]{1,20})://[^\s/:@\"'<>\\]{1,128}:[^\s/@\"'<>\\]{1,128}@[\w.-]{1,253}(?::\d{1,5})?(?:/[^\s\"'<>]{0,300})?)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: JDBC / ODBC Connection String
+    loaded: true
+    f_regex: (jdbc:[a-z0-9]{2,20}:(?:thin:@|//|@//)?[^\s\"'<>]{3,500}|(?:Data Source|Server|Address|Host)\s*=\s*[^;\"'<>]{1,200};[^\"'<>\r\n]{0,300}?(?:Password|Pwd)\s*=\s*[^;\"'<>]{1,200}|Driver=\{[^}]{1,100}\};[^\"'<>\r\n]{0,400})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Database / Broker URI
+    loaded: true
+    f_regex: (?<![\w+.-])((?:mongodb(?:\+srv)?|postgres(?:ql)?|mysql|mariadb|mssql|sqlserver|oracle|redis|rediss|amqps?|mqtt|kafka|nats|ldaps?|cassandra|couchdb|neo4j(?:\+s)?|bolt|elasticsearch|clickhouse|cockroachdb|memcached|zookeeper|etcd|influxdb|sftp|ftps?|smb|smtp|smtps|imaps?|pop3s?)://[^\s\"'<>()]{3,500})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Generic Secret Assignment
+    loaded: true
+    f_regex: (?<![A-Za-z0-9_.-])[\"']?((?:[A-Za-z0-9]{0,30}[_.-])?(?:api[_-]?key|apikey|api[_-]?secret|app[_-]?key|app[_-]?secret|application[_-]?key|client[_-]?secret|consumer[_-]?(?:key|secret)|secret[_-]?key|secret|access[_-]?key(?:[_-]?id|[_-]?secret)?|access[_-]?token|auth[_-]?token|auth[_-]?key|authorization|bearer[_-]?token|refresh[_-]?token|private[_-]?key|priv[_-]?key|encryption[_-]?key|encrypt[_-]?key|crypto[_-]?key|signing[_-]?key|sign[_-]?key|master[_-]?key|jwt[_-]?(?:secret|key)|session[_-]?(?:secret|key)|cookie[_-]?secret|webhook[_-]?secret|hmac[_-]?(?:key|secret)|salt|aes[_-]?key|license[_-]?key|token))[\"']?\s{0,5}(?:[:=]{1,2}|=>|:=)\s{0,5}[\"'`](?!(?:null|undefined|none|nil|true|false)[\"'`])(?!(?:x{3,}|\*{3,}|\.{3,}|changeme|change_me|your[_
+      -]?|<|\$\{|\{\{|%s|process\.env|example|sample|dummy|placeholder|insert[_ -]|enter[_
+      -]|replace[_ -]|todo))([^\"'`\s<>]{8,300})[\"'`]
+    s_regex: ''
+    format: '{0} = {1}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Password Assignment
+    loaded: true
+    f_regex: (?<![A-Za-z0-9_.-])[\"']?((?:[A-Za-z0-9]{0,30}[_.-]?)(?:password|passwd|passwort|passphrase|pwd|mot_?de_?passe|mdp|db_?pass|admin_?pass|root_?pass|smtp_?pass|mail_?pass|ftp_?pass|ldap_?pass|bind_?pass|redis_?pass|user_?pass|default_?pass))[\"']?\s{0,5}(?:[:=]{1,2}|=>|:=)\s{0,5}[\"'`](?!(?:null|undefined|none|nil|true|false)[\"'`])(?!(?:x{3,}|\*{3,}|\.{3,}|changeme|change_me|your[_
+      -]?|<|\$\{|\{\{|%s|process\.env|example|sample|dummy|placeholder|insert[_ -]|enter[_
+      -]|replace[_ -]|todo))([^\"'`\s<>]{3,200})[\"'`]
+    s_regex: ''
+    format: '{0} = {1}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Env-style Secrets (KEY=value)
+    loaded: true
+    f_regex: (?m)^\s*(?:export\s+)?((?:[A-Z0-9]{1,30}_){0,6}(?:PASSWORD|PASSWD|PWD|SECRET|SECRET_KEY|TOKEN|API_KEY|APIKEY|ACCESS_KEY|PRIVATE_KEY|CLIENT_SECRET|AUTH|CREDENTIALS?|DSN|DATABASE_URL|CONN(?:ECTION)?_STRING)(?:_[A-Z0-9]{1,30}){0,4})\s*=\s*[\"']?((?!\$\{|<|changeme|null|none|\s)[^\s\"'#]{4,500})
+    s_regex: ''
+    format: '{0}={1}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Config Credentials (XML/Properties/YAML)
+    loaded: true
+    f_regex: (<(?:password|passwd|pwd|secret|apikey|api-key|apiKey|token|privateKey|connectionString)>[^<]{3,300}</|<add\s+key=\"[^\"]{0,100}(?:pass|pwd|secret|key|token|connection)[^\"]{0,100}\"\s+value=\"[^\"]{3,500}\"|<(?:property|param|entry)\s+name=\"[^\"]{0,100}(?:password|secret|token|key)[^\"]{0,100}\"\s+value=\"[^\"]{3,300}\"|^[\w.-]{0,100}(?:password|secret|token|credentials?)[\w.-]{0,50}\s*[=:]\s*[^\s${}][^\r\n]{2,300}$)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Docker / Kubernetes Secrets
+    loaded: true
+    f_regex: (\"auths\"\s*:\s*\{[^}]{0,500}\"auth\"\s*:\s*\"[A-Za-z0-9+/=]{8,500}\"|kind:\s*Secret\b|\"kind\"\s*:\s*\"Secret\"|client-key-data:\s*[A-Za-z0-9+/=]{20,}|client-certificate-data:\s*[A-Za-z0-9+/=]{20,}|token:\s*eyJhbGciOi[A-Za-z0-9._-]{20,}|\.dockerconfigjson)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: any
+    engine: nfa
+    sensitive: true
+  - name: Webhook URLs (Generic)
+    loaded: true
+    f_regex: (?<![\w.-])(https?://[\w.-]{1,100}/(?:hooks?|webhooks?|api/webhooks?|services/hooks)/[A-Za-z0-9_/-]{16,300})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: any
+    engine: nfa
+    sensitive: false
+  - name: Sensitive Field Names (JSON keys)
+    loaded: true
+    f_regex: ([\"'](?:[\w.-]{0,30}(?:password|passwd|secret|token|api_?key|apikey|private_?key|credential|auth|session|cookie|ssn|iban|card_?number|cc_?number|cvv|cvc|pin|salary|dob|birth|passport|license|tax_?id|national_?id)[\w.-]{0,30})[\"']\s*:\s*[^\s,}\]][^,}\]\r\n]{0,200})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Credit Card Number
+    loaded: true
+    f_regex: (?<![\w.+/-])((?:4\d{3}|5[1-5]\d{2}|2(?:2[2-9]\d|[3-6]\d{2}|7[01]\d|720)|6(?:011|5\d{2}|22\d)|35(?:2[89]|[3-8]\d))(?:[
+      -]?\d{4}){3}(?:\d{3})?|3[47]\d{2}[ -]?\d{6}[ -]?\d{5}|3(?:0[0-5]|[68]\d)\d[
+      -]?\d{6}[ -]?\d{4})(?![\w.+/-])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: IBAN (EU)
+    loaded: true
+    f_regex: (?<![A-Z0-9])((?:FR|MC|BE|DE|ES|IT|LU|CH|NL|GB|PT|AT|IE|PL|SE|DK|FI|NO|GR|CZ|RO|HU|SK|SI|HR|BG|LT|LV|EE|MT|CY|LI|IS|AD|SM|VA)\d{2}(?:[
+      ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,3})?)(?![A-Z0-9])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: French Social Security Number (NIR)
+    loaded: true
+    f_regex: (?<![\d.])([12][ ]?\d{2}[ ]?(?:0[1-9]|1[0-2]|[2-9]\d)[ ]?(?:\d{2}|2[AB])[
+      ]?\d{3}[ ]?\d{3}[ ]?\d{2})(?![\d.])
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: French SIRET / SIREN / TVA
+    loaded: true
+    f_regex: (?:siret|siren|tva|vat|n°\s*tva)[\"'\s:=]{1,6}((?:FR[ ]?[0-9A-Z]{2}[
+      ]?)?\d{3}[ ]?\d{3}[ ]?\d{3}(?:[ ]?\d{5})?)(?!\d)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: French Phone Number
+    loaded: true
+    f_regex: (?<![\d{1,12}/=.-])((?:\+33|0033)[ .-]?\(?0?\)?[ .-]?[1-9](?:[ .-]?\d{2}){4}|0[1-9](?:[
+      .-]?\d{2}){4})(?![\d.-])
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: International Phone Number
+    loaded: false
+    f_regex: (?<![\w{1,64}/=.-])(\+(?!33)[1-9]\d{0,2}[ .-]?\(?\d{1,4}\)?(?:[ .-]?\d{2,4}){2,4})(?![\w.-])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: US SSN
+    loaded: true
+    f_regex: (?:ssn|social[ _-]?security)[\w\s\"':=#-]{0,20}?((?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4})(?!\d)
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Passport / National ID Fields
+    loaded: true
+    f_regex: ([\"']?(?:passport(?:_?(?:no|number|num|id))?|national_?id|id_?card(?:_?number)?|carte_?identite|cni|driver_?licen[cs]e(?:_?number)?|permis_?conduire|tax_?id|tin|vat_?number|nif|nie|dni|bsn|codice_?fiscale|steuer_?id)[\"']?\s{0,3}[:=]\s{0,3}[\"']?[A-Z0-9][A-Z0-9
+      -]{4,30})
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Email Address
+    loaded: true
+    f_regex: ((?<![\w.%+-])[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24})(?![\w-])
+    s_regex: ^((?!.*\.(?:jpe?g|png|gif|bmp|webp|svg|ico|css|js|woff2?|ttf|eot|map)$)(?!.*@(?:\d{1,12}x|example\.(?:com|org|net)|sentry\.io|domain\.com|email\.com|test\.com|localhost)\b).*)$
+    format: '{0}'
+    color: yellow
+    scope: response
+    engine: nfa
+    sensitive: false
+  - name: Date of Birth
+    loaded: true
+    f_regex: ([\"']?(?:dob|date_?of_?birth|birth_?date|birthdate|birthday|date_?naissance|datenaissance|naissance)[\"']?\s{0,3}[:=]\s{0,3}[\"']?(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Geolocation Coordinates
+    loaded: true
+    f_regex: ([\"']?(?:lat|latitude)[\"']?\s{0,3}[:=]\s{0,3}[\"']?-?\d{1,2}\.\d{4,15}[\"']?\s{0,3},\s{0,3}[\"']?(?:lng|lon|long|longitude)[\"']?\s{0,3}[:=]\s{0,3}[\"']?-?\d{1,3}\.\d{4,15})
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Internal IP Address
+    loaded: true
+    f_regex: (?<![\d.])((?:127\.0\.0\.1|10(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}|172\.(?:1[6-9]|2\d|3[01])(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){2}|192\.168(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){2}|169\.254(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){2}|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){2})(?::\d{1,5})?)(?!\.?\d)
+    s_regex: ''
+    format: '{0}'
+    color: yellow
+    scope: response
+    engine: nfa
+    sensitive: true
+  - name: Internal IPv6 / Link-local
+    loaded: false
+    f_regex: (?<![\w:])((?:fe80|fc[0-9a-f]{2}|fd[0-9a-f]{2}):(?::?[0-9a-f]{1,4}){1,7})(?![\w:])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response
+    engine: nfa
+    sensitive: false
+  - name: Internal Hostname
+    loaded: true
+    f_regex: (?<![\w.-])((?:[a-z0-9-]{1,63}\.){1,8}(?:internal|intra|intranet|corp|local|lan|priv|private|localdomain|home\.arpa|svc\.cluster\.local|cluster\.local|ad|prod\.local|dev\.local|staging\.local|consul|service\.consul|ec2\.internal|compute\.internal|europe-west\d-[a-z]\.c\.[\w-]+\.internal))(?![\w-])(?!\.[a-z])
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response
+    engine: nfa
+    sensitive: false
+  - name: F5 BIG-IP Cookie Internal IP
+    loaded: true
+    f_regex: BIGipServer[^=\s]{1,200}=((?:\d{6,10}\.\d{3,5}\.0000)|rd\d{1,3}o0{20}ffff[0-9a-f]{8}o\d{1,5}|vi[0-9a-f]{32}\.\d{1,5})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response header
+    engine: nfa
+    sensitive: false
+  - name: MAC Address
+    loaded: true
+    f_regex: (?<![\w:-])((?:[0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2})(?![\w:-])
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Windows File/Dir Path
+    loaded: true
+    f_regex: (?<![\w/])([A-Za-z]:\\\\?(?:[^<>:\"/\\|?*\r\n\t]{1,100}\\\\?){1,20}[^<>:\"/\\|?*\r\n\t
+      ]{0,100})
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: UNC / Network Share Path
+    loaded: true
+    f_regex: ((?<![\w\\])\\\\\\?\\?[\w.-]{1,63}\\\\?\\?[\w$.-]{1,80}(?:\\\\?[\w$ .-]{1,80}){0,15}|smb://[\w.-]{1,100}/[^\s\"'<>]{1,200})
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Unix Sensitive Path
+    loaded: true
+    f_regex: (?<![\w.-])((?:/etc/(?:passwd|shadow|group|hosts|sudoers|crontab|ssh/[\w.-]{1,40}|nginx/[\w./-]{1,100}|apache2?/[\w./-]{1,100}|httpd/[\w./-]{1,100}|mysql/[\w./-]{1,100}|kubernetes/[\w./-]{1,100})|/root/[\w./-]{1,200}|/home/[\w.-]{1,40}/(?:\.ssh|\.aws|\.kube|\.docker|\.config|\.bash_history|\.env|[\w.-]{1,40})(?:/[\w./-]{1,200})?|/var/(?:www|log|lib|backups|spool)/[\w./-]{1,200}|/proc/self/[\w/]{1,60}|/opt/[\w.-]{1,60}/[\w./-]{1,200}|/srv/[\w./-]{1,200}|/usr/local/(?:tomcat|apache|nginx|lib/python[\d.]+|etc)[\w./-]{0,200}|/run/secrets/[\w./-]{1,200}|/var/run/(?:secrets|docker\.sock)[\w./-]{0,200}))
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Sensitive File References
+    loaded: true
+    f_regex: (?<![\w./-])([\w./-]{0,200}\.(?:sql|sql\.gz|sql\.zip|dump|bak|backup|old|orig|save|swp|swo|tmp|temp|tar|tar\.gz|tgz|zip|7z|rar|gz|bz2|xz|war|ear|jar|db|sqlite|sqlite3|mdb|accdb|dbf|ldf|mdf|kdbx|key|pem|ppk|p12|pfx|jks|keystore|crt|cer|der|csr|ovpn|rdp|pcap|pcapng|log|conf|cfg|ini|env|properties|yml|yaml|toml|xml|config|htpasswd|htaccess|npmrc|pypirc|netrc|pgpass|git-credentials|DS_Store|tfstate|tfvars|kubeconfig)(?:\?[^\s\"'<>]{0,100})?)(?=[\"'`\s)<>])
+    s_regex: ((?!.*(?:/node_modules/|webpack|\.min\.|\.js\.map|favicon|manifest|sitemap|browserconfig|crossdomain|package-lock|\.xml\.gz|/rss|feed\.xml|atom\.xml|opensearch\.xml)).*\.(?:sql|sql\.gz|sql\.zip|dump|bak|backup|old|orig|save|swp|swo|tmp|tar|tar\.gz|tgz|zip|7z|rar|gz|bz2|war|ear|jar|db|sqlite3?|mdb|accdb|kdbx|key|pem|ppk|p12|pfx|jks|keystore|ovpn|rdp|pcap|pcapng|log|conf|cfg|ini|env|properties|ya?ml|toml|config|htpasswd|htaccess|npmrc|pypirc|netrc|pgpass|git-credentials|DS_Store|tfstate|tfvars|kubeconfig)(?:\?.*)?)$
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: HTML Comment with Sensitive Keyword
+    loaded: true
+    f_regex: (<!--[\s\S]{0,2000}?-->)
+    s_regex: ([\s\S]*\b(?:pass(?:word|wd)?|pwd|secret|token|api[_-]?key|credentials?|login|username|admin|root|todo|fixme|hack|xxx|bug|debug|internal|staging|dev(?:elopment)?|test(?:ing)?|backup|deprecated|remove|temp(?:orary)?|disabled?|hidden|localhost|127\.0\.0\.1|192\.168|10\.\d|sql|select
+      |db_|database|config|key)\b[\s\S]*)
+    format: '{0}'
+    color: yellow
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: JS Comment with Sensitive Keyword
+    loaded: true
+    f_regex: ((?<![:\"'\\/])//[^\r\n]{0,300}?\b(?:TODO|FIXME|HACK|XXX|BUG|password|passwd|secret|api[_-]?key|token|credentials?|admin|internal|staging|backdoor|bypass|hardcoded|temporary)\b[^\r\n]{0,300}|/\*[^*]{0,1000}?\b(?:TODO|FIXME|HACK|password|secret|api[_-]?key|token|credentials?|backdoor|bypass|hardcoded)\b[^*]{0,1000}\*/)
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+- group: Other
+  rule:
+  - name: Create Script (Webpack chunks)
+    loaded: true
+    f_regex: (\{[^{}]{0,10000}\}\s*\[[^\s\]]{1,100}\]\s*\+\s*\"[^\s\"]{0,100}\.js\")
+    s_regex: \"?([\w][^\"]{0,200}?)\"?:\"(.*?)\"
+    format: '{0}.{1}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: false
+  - name: Webpack Chunk Map
+    loaded: false
+    f_regex: ((?:\"static/(?:js|chunks)/\"|\"/_next/static/chunks/\"|\"js/\")\s*\+\s*[^;]{1,5000}?\.js\")
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: Dynamic Import / Lazy Chunks
+    loaded: false
+    f_regex: (import\(\s*[\"'`][./\w-]{1,200}[\"'`]\s*\))
+    s_regex: ''
+    format: '{0}'
+    color: gray
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: OSS Keys (XML listing)
+    loaded: true
+    f_regex: <Key>([^<]{1,1000})</Key>
+    s_regex: ''
+    format: '{0}'
+    color: orange
+    scope: response body
+    engine: nfa
+    sensitive: true
+  - name: S3 / Blob Listing
+    loaded: true
+    f_regex: (<ListBucketResult\b|<EnumerationResults\b|<ListAllMyBucketsResult\b|\"kind\"\s*:\s*\"storage#objects\")
+    s_regex: ''
+    format: '{0}'
+    color: red
+    scope: response body
+    engine: nfa
+    sensitive: true
